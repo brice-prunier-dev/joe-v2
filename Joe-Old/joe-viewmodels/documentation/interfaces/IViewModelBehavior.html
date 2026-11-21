@@ -1,0 +1,723 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>joe-viewmodels documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/vagrant.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">joe-viewmodels documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  IViewModelBehavior</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/lib/viewmodels/viewmodel.detail.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#after_create" 
+>
+                                            after_create
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#after_update" 
+>
+                                            after_update
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#before_save" 
+>
+                                            before_save
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#notify" 
+>
+                                            notify
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#refresh" 
+>
+                                            refresh
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="after_create"></a>
+                                        <span class="name "><b>after_create</b>
+                                            <a href="#after_create">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>after_create:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="after_update"></a>
+                                        <span class="name "><b>after_update</b>
+                                            <a href="#after_update">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>after_update:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="before_save"></a>
+                                        <span class="name "><b>before_save</b>
+                                            <a href="#before_save">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>before_save:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="notify"></a>
+                                        <span class="name "><b>notify</b>
+                                            <a href="#notify">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>notify:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="refresh"></a>
+                                        <span class="name "><b>refresh</b>
+                                            <a href="#refresh">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>refresh:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    ChangeSet,
+    Tobject,
+    MetadataHelper,
+    JoeLogger,
+    IViewElement,
+    IElementContext,
+    ModelNotifications,
+    asMutable,
+    ElementEvent,
+    ElementNotifications,
+    isAssigned
+} from &#x27;joe-fx&#x27;;
+import {RuntimeEntry} from &#x27;../types&#x27;;
+import {isPromise} from &#x27;../helpers&#x27;;
+import {Observable} from &#x27;rxjs&#x27;;
+import {BaseModel} from &#x27;./base.model&#x27;;
+import {Signal, WritableSignal, signal} from &#x27;@angular/core&#x27;;
+
+export interface IViewModelBehavior&lt;VM&gt; {
+    after_create?: (vm: VM) &#x3D;&gt; void;
+    after_update?: (vm: VM) &#x3D;&gt; void;
+    before_save?: (vm: VM) &#x3D;&gt; void;
+    notify?: (message: string, action: string) &#x3D;&gt; void;
+    refresh?: () &#x3D;&gt; void;
+}
+
+export class DetailViewModel&lt;T, V extends IViewElement &amp; T&gt; extends BaseModel&lt;V&gt; implements IElementContext {
+    private _editBehavior: WeakRef&lt;IViewModelBehavior&lt;this&gt;&gt; | undefined;
+    private _modelChangeset?: ChangeSet;
+
+    protected readonly _canCancelS: WritableSignal&lt;boolean&gt; &#x3D; signal(false);
+    protected readonly _canSaveS: WritableSignal&lt;boolean&gt; &#x3D; signal(false);
+
+    lastChanges?: ChangeSet;
+
+    constructor(entry: RuntimeEntry, type: Tobject, ...args: any[]) {
+        super(entry, type, args);
+    }
+
+    get canCancelS(): Signal&lt;boolean&gt; {
+        return this._canCancelS;
+    }
+
+    get canSaveS(): Signal&lt;boolean&gt; {
+        return this._canSaveS;
+    }
+
+    get editBehavior(): IViewModelBehavior&lt;this&gt; | undefined {
+        return this._editBehavior?.deref();
+    }
+
+    set editBehavior(value: IViewModelBehavior&lt;this&gt; | undefined) {
+        this._editBehavior &#x3D; value ? new WeakRef(value) : undefined;
+    }
+
+    get isNewView(): boolean {
+        return this.loadedS() &amp;&amp; this.type
+            ? !(this.type as Tobject&lt;T&gt;).getRev(this.model.$src.obj)
+            : false;
+    }
+
+    loadAsyncRequest(
+        data: Promise&lt;T&gt; | Observable&lt;T&gt;,
+        objType?: Tobject&lt;T&gt;,
+        forceLocalError &#x3D; false
+    ): Promise&lt;V&gt; {
+        if (!this._runningOp) {
+            this.setRunningOp(&#x27;Loading...&#x27;);
+        }
+        const self &#x3D; this;
+        if (isPromise(data)) {
+            return data
+                .then((json: T) &#x3D;&gt; {
+                    self.loadModel(json, objType);
+                    return self._model;
+                })
+                .catch((err) &#x3D;&gt; {
+                    self.setError(err, forceLocalError);
+                    return Promise.reject(err);
+                });
+        }
+
+        return new Promise&lt;V&gt;((resolve, reject) &#x3D;&gt; {
+            (data as Observable&lt;T&gt;).subscribe({
+                next: (json: T) &#x3D;&gt; {
+                    self.loadModel(json, objType);
+                    resolve(self._model);
+                },
+                error: (err) &#x3D;&gt; {
+                    self.setError(err, forceLocalError);
+                    reject(err);
+                }
+            });
+        });
+    }
+
+    loadModel(data: any, objType?: Tobject&lt;any&gt;): void {
+        const dataType &#x3D; (objType || this.type) as Tobject&lt;any&gt;;
+       if (MetadataHelper.isNotPrepared(data) &amp;&amp; isAssigned(dataType)) {
+            dataType.prepare(data);
+        }
+        this.setModel(new dataType.viewctor!(data) as V);
+    }
+
+    override  notifyChanges(
+        event: ElementEvent &#x3D; {type: ModelNotifications.stateChanged, source: &#x27;&#x27;},
+    ): void {
+        super.notifyChanges(event);
+        switch (event.type) {
+            case ElementNotifications.endEdit:
+            case ElementNotifications.cancelEdit:
+            case ElementNotifications.editing:
+            case ElementNotifications.dataChanged:
+            case ElementNotifications.validation:
+            case ModelNotifications.endOfOperation:
+                const model &#x3D; this.model;                
+                this._editingS.set(model.$isEditing);
+                const canCancel &#x3D; model.$isEditing &amp;&amp; model.$editor!.isTouched();
+                const canSave &#x3D; !this.running &amp;&amp; model.$canSave;
+                this._canCancelS.set(canCancel);
+                this._canSaveS.set(canSave);    
+                this._modelS.set(asMutable(this._model));
+                break;
+
+            case ModelNotifications.startOfOperation:
+                this._canCancelS.set(false);
+                this._canSaveS.set(false);
+                break;
+        }
+    }
+
+    override release(): void {
+        super.release();
+        this._model.$src.viewmodel &#x3D; undefined;
+    }
+
+    restoreState() {
+        this._model.$edit().applyChangeSet(this._modelChangeset!);
+    }
+
+    async saveAsync(): Promise&lt;void&gt; {
+        JoeLogger.group(&#x27;SAVE on &#x27; + this.contextname);
+        const editBehavior &#x3D; this.editBehavior;
+        const view &#x3D; this._model;
+        if (editBehavior &amp;&amp; editBehavior.before_save) {
+            editBehavior.before_save(this);
+        }
+        if (this._canSaveS()) {
+            const self &#x3D; this;
+            const cs: ChangeSet &#x3D; [];
+            view.$editor!.writeChangeSet(cs);
+            this.lastChanges &#x3D; cs;
+            this.clearError();
+            this.notifyChanges({
+                type: ModelNotifications.startOfOperation,
+                source: &#x60;Saving ${this.contextname}...&#x60;
+            });
+            try {
+            
+                const isNewView &#x3D; this.isNewView;
+                await this.persistAsync(view)
+               
+                view.$endEdit();
+                if (editBehavior) {
+                    if (editBehavior.notify) {
+                        editBehavior.notify(
+                            self.contextname,
+                            self.isNewView ? &#x27;Created&#x27; : &#x27;Updated&#x27;);
+                    }
+                    if (editBehavior.refresh) {
+                        editBehavior.refresh();
+                    }
+                    if (editBehavior.after_create &amp;&amp; isNewView) {
+                        editBehavior.after_create(self);
+                    } else if (editBehavior.after_update &amp;&amp; !isNewView) {
+                        editBehavior.after_update(self);
+                    } 
+                }
+                self.notifyChanges({
+                    type: ModelNotifications.endOfOperation,
+                    source: view
+                });
+                JoeLogger.endgroup();
+            }
+            catch(err) {
+                self.setError(err);
+                if (self.editBehavior &amp;&amp; self.editBehavior.notify) {
+                    self.editBehavior.notify(&#x27;Saving &#x27; + self.contextname, &#x27;Failed&#x27;);
+                }
+                JoeLogger.endgroup();
+                return Promise.reject(err);
+            };
+        } else {
+            this.notifyChanges({type: ModelNotifications.stateChanged, source: this});
+            if (this.editBehavior) {
+                if (this.editBehavior.notify) {
+                    this.editBehavior.notify(this.contextname + &#x27; validation&#x27;, &#x27;Unvalid&#x27;);
+                }
+                if (this.editBehavior.refresh) {
+                    this.editBehavior.refresh();
+                }
+            }
+            this.setError(this.contextname + &#x27; validation failed&#x27;);
+        }
+    }
+
+    override setModel(value: V) {
+        const curent &#x3D; this._model;
+        if (curent !&#x3D;&#x3D; value) {
+            curent.$src.viewmodel &#x3D; undefined;
+            this._model &#x3D; value;
+            if (!this.isNullModel(value)) {
+                value.$src.viewmodel &#x3D; this;
+            }
+            this.onLoad();
+            this.notifyChanges({type: ModelNotifications.loaded, source: this});
+        }
+    }
+
+    spareState() {
+        if (this._editingS()) {
+            const cs: ChangeSet &#x3D; [];
+            this._model.$editor!.writeChangeSet(cs);
+            this._modelChangeset &#x3D; cs;
+        }
+    }
+
+    protected override initNullModel(type: Tobject): V {
+        // return new type.viewctor!(type.defaultValue()) as V;
+        return new type.viewctor!(type.defaultValue(), undefined, type) as V;
+        
+    
+    }
+
+    protected async persistAsync(view: V): Promise&lt;any&gt; {
+        return await Promise.resolve();
+    }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'IViewModelBehavior.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

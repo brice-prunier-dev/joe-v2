@@ -1,0 +1,32 @@
+/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/spec",
+    "emitDecoratorMetadata": true,
+    "noUncheckedIndexedAccess": false,
+    "types": [
+      "jest",
+      "node",
+      "@types/jest"
+    ],
+    "paths": {
+      "joe-fx": [
+        "../joe-fx/src",
+        "dist/joe-fx"        
+      ],
+      "joe-types": [
+        "../joe-types/src",
+        "dist/joe-types"      
+      ],
+      "joe-model": [
+        "./src"
+      ]
+    }
+  },
+  "include": [
+    "./src/lib/**/*.ts",
+    "/test/**/*.json",
+    "./test/*.ts"
+  ]
+}

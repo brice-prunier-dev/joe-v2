@@ -1,0 +1,30 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/spec",
+    "emitDecoratorMetadata": true,
+    "noUncheckedIndexedAccess": false,
+    "types": [
+      "jest",
+      "node"
+    ]
+  },
+  "paths": {
+    "joe-fx": [
+        "../joe-fx/src",
+        "dist/joe-fx"        
+    ],
+     "joe-types": [
+        "../joe-types/src",
+        "dist/joe-types"      
+      ],
+    "joe-viewmodels": [
+      "./src"
+    ]
+  },
+  "include": [
+    "**/*.spec.ts",
+    "**/*.d.ts",
+    "tests.*.ts"
+  ]
+}

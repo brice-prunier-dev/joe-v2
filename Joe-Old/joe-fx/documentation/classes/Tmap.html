@@ -1,0 +1,1630 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>joe-fx documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/vagrant.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">joe-fx documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content class">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Classes</li>
+  <li class="breadcrumb-item" >Tmap</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/lib/types/map.ts</code>
+        </p>
+
+
+
+
+            <p class="comment">
+                <h3>Implements</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../interfaces/MType.html" target="_self" >MType</a></code>
+            </p>
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#containsScalars" >containsScalars</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#isTuple" >isTuple</a>
+                            </li>
+                            <li>
+                                <a href="#items" >items</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#itemsTypeDef" >itemsTypeDef</a>
+                            </li>
+                            <li>
+                                <a href="#key" >key</a>
+                            </li>
+                            <li>
+                                <a href="#maxlength" >maxlength</a>
+                            </li>
+                            <li>
+                                <a href="#minlength" >minlength</a>
+                            </li>
+                            <li>
+                                <a href="#rules" >rules</a>
+                            </li>
+                            <li>
+                                <a href="#size" >size</a>
+                            </li>
+                            <li>
+                                <a href="#title" >title</a>
+                            </li>
+                            <li>
+                                <a href="#type" >type</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#viewctor" >viewctor</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#defaultValue" >defaultValue</a>
+                            </li>
+                            <li>
+                                <a href="#fillValidationSummary" >fillValidationSummary</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#isNew" >isNew</a>
+                            </li>
+                            <li>
+                                <a href="#options" >options</a>
+                            </li>
+                            <li>
+                                <a href="#prepare" >prepare</a>
+                            </li>
+                            <li>
+                                <a href="#propType" >propType</a>
+                            </li>
+                            <li>
+                                <a href="#unprepare" >unprepare</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#validate" >validate</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#isMultiDimension" >isMultiDimension</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(options: <a href="../interfaces/MapDef.html" target="_self">MapDef</a>, name?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/lib/types/map.ts:71</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>options</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../interfaces/MapDef.html" target="_self" >MapDef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>name</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Yes
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="containsScalars"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>containsScalars</b></span>
+                        <a href="#containsScalars"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/lib/types/map.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isTuple"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>isTuple</b></span>
+                        <a href="#isTuple"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/lib/types/map.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="items"></a>
+                    <span class="name">
+                        <span ><b>items</b></span>
+                        <a href="#items"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#AnyDef" target="_self" >AnyDef | AnyDef[]</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/lib/types/map.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="itemsTypeDef"></a>
+                    <span class="name">
+                            <span class="modifier">Optional</span>
+                        <span ><b>itemsTypeDef</b></span>
+                        <a href="#itemsTypeDef"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/MapProperty.html" target="_self" >MapProperty</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/lib/types/map.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="key"></a>
+                    <span class="name">
+                        <span ><b>key</b></span>
+                        <a href="#key"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>StringDef | NumberDef</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/lib/types/map.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="maxlength"></a>
+                    <span class="name">
+                        <span ><b>maxlength</b></span>
+                        <a href="#maxlength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/lib/types/map.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="minlength"></a>
+                    <span class="name">
+                        <span ><b>minlength</b></span>
+                        <a href="#minlength"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/lib/types/map.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rules"></a>
+                    <span class="name">
+                        <span ><b>rules</b></span>
+                        <a href="#rules"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#ValidationRule" target="_self" >Record&lt;string | ValidationRule&lt;Record&lt;string, T&gt;&gt;&gt;</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/lib/types/map.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="size"></a>
+                    <span class="name">
+                        <span ><b>size</b></span>
+                        <a href="#size"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/lib/types/map.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="title"></a>
+                    <span class="name">
+                        <span ><b>title</b></span>
+                        <a href="#title"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/lib/types/map.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="type"></a>
+                    <span class="name">
+                        <span ><b>type</b></span>
+                        <a href="#type"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">src/lib/types/map.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="viewctor"></a>
+                    <span class="name">
+                            <span class="modifier">Optional</span>
+                        <span ><b>viewctor</b></span>
+                        <a href="#viewctor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#MapviewConstructor" target="_self" >MapviewConstructor</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/lib/types/map.ts:71</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="defaultValue"></a>
+                    <span class="name">
+                        <span ><b>defaultValue</b></span>
+                        <a href="#defaultValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>defaultValue()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/lib/types/map.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillValidationSummary"></a>
+                    <span class="name">
+                        <span ><b>fillValidationSummary</b></span>
+                        <a href="#fillValidationSummary"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fillValidationSummary(objErrors: <a href="../interfaces/StringMap.html" target="_self">StringMap</a>, summary: <a href="../classes/RuntimeSummary.html" target="_self">RuntimeSummary</a>, path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="123"
+                                    class="link-to-prism">src/lib/types/map.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>objErrors</td>
+                                            <td>
+                                                            <code><a href="../interfaces/StringMap.html" target="_self" >StringMap</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>summary</td>
+                                            <td>
+                                                            <code><a href="../classes/RuntimeSummary.html" target="_self" >RuntimeSummary</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>path</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/RuntimeSummary.html" target="_self" >RuntimeSummary</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isNew"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isNew</b></span>
+                        <a href="#isNew"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isNew(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="205"
+                                    class="link-to-prism">src/lib/types/map.ts:205</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="options"></a>
+                    <span class="name">
+                        <span ><b>options</b></span>
+                        <a href="#options"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>options()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="168"
+                                    class="link-to-prism">src/lib/types/map.ts:168</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/ArrayDef.html" target="_self" >ArrayDef</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="prepare"></a>
+                    <span class="name">
+                        <span ><b>prepare</b></span>
+                        <a href="#prepare"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>prepare(map: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, parent?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="178"
+                                    class="link-to-prism">src/lib/types/map.ts:178</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>map</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>parent</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>path</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>PATH_ROOT</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="propType"></a>
+                    <span class="name">
+                        <span ><b>propType</b></span>
+                        <a href="#propType"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>propType()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="209"
+                                    class="link-to-prism">src/lib/types/map.ts:209</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="unprepare"></a>
+                    <span class="name">
+                        <span ><b>unprepare</b></span>
+                        <a href="#unprepare"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>unprepare(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="213"
+                                    class="link-to-prism">src/lib/types/map.ts:213</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validate"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>validate</b></span>
+                        <a href="#validate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validate(target: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, scope: <a href="../miscellaneous/enumerations.html#ValidationScopes" target="_self">ValidationScopes</a>, scopeRef?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="228"
+                                    class="link-to-prism">src/lib/types/map.ts:228</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>target</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>scope</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/enumerations.html#ValidationScopes" target="_self" >ValidationScopes</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>ValidationScopes.State</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>scopeRef</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/ValidationState.html" target="_self" >ValidationState</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+            <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="isMultiDimension"></a>
+                        <span class="name"><b>isMultiDimension</b><a href="#isMultiDimension"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>isMultiDimension()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="110" class="link-to-prism">src/lib/types/map.ts:110</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    asObject,
+    isAssigned,
+    RuntimeMessage,
+    RuntimeSummary,
+    MType,
+    ArrayDef,
+    AnyDef,
+    MapProperty,
+    StringMap,
+    PropertyTypology,
+    MetadataHelper,
+    MapviewConstructor,
+    PATH_ROOT,
+    AType,
+    MapDef,
+    ListValidationState,
+    isViewElement,
+    isArrayAssigned,
+    isBlank,
+    ValidationState,
+    ValidationScopes,
+    StringDef,
+    NumberDef,
+    RuntimeError,
+    PATH_NEXT,
+    isObjAssigned,
+    ElementMessageType,
+    isArray,
+    PATH_UNASSIGNED,
+    ValidationRule,
+    toArray
+} from &#x27;../core&#x27;;
+import {TmapSimpleItem} from &#x27;./map-item.simple&#x27;;
+import {TmapArrayItem} from &#x27;./map-item.array&#x27;;
+import {TypeFactory} from &#x27;./factory-type&#x27;;
+import {MapTypeFactory} from &#x27;./factory-mtype&#x27;;
+import { corelateValidationWithParents } from &#x27;./common&#x27;;
+
+RuntimeError.register(&#x27;mapMinlength&#x27;, (args) &#x3D;&gt; {
+    const min &#x3D; args[&#x27;minlength&#x27;];
+    return &#x60;Required at least ${min} items!&#x60;;
+});
+
+RuntimeError.register(&#x27;mapMaxlength&#x27;, (args) &#x3D;&gt; {
+    const max &#x3D; args[&#x27;maxlength&#x27;];
+    const l &#x3D; args[&#x27;length&#x27;];
+    return !!l
+        ? &#x60;Is bounded to a maximum of ${max} items! (currently: ${l}).&#x60;
+        : &#x60;Is bounded to a maximum of ${max} items!.&#x60;;
+});
+/**
+ * 
+ */
+export class Tmap&lt;T &#x3D; any&gt; implements MType {
+    // #region Properties
+
+    readonly isTuple: boolean;
+
+    readonly containsScalars: boolean;
+    rules:  Record&lt;string, ValidationRule&lt;Record&lt;string, T&gt;&gt;&gt;;
+    items: AnyDef | AnyDef[];
+    itemsTypeDef?: MapProperty;
+    key: StringDef | NumberDef;
+    maxlength: number;
+    // patern: number;
+    minlength: number;
+    size: number;
+    title: string;
+    type: &#x27;map&#x27;;
+    viewctor?: MapviewConstructor;
+    // #endregion Properties
+
+    // #region Constructors
+
+    constructor(options: MapDef, name?: string) {
+        this.type &#x3D; &#x27;map&#x27;;
+        this.size &#x3D; 1;
+        this.containsScalars &#x3D; false;
+        this.title &#x3D; name || options.title;
+        this.minlength &#x3D; options.minlength;
+        this.maxlength &#x3D; options.maxlength;
+        this.items &#x3D; options.items;
+        this.isTuple &#x3D; isArray(this.items);
+        this.rules &#x3D; {};
+        this.key &#x3D; TypeFactory.TYPEDEF(options.key) as StringDef | NumberDef;
+        if (TmapSimpleItem.Matches(this.items as AnyDef)) {
+            const itemType &#x3D; TypeFactory.TYPEDEF(this.items as AnyDef);
+            this.itemsTypeDef &#x3D; new TmapSimpleItem(itemType);
+            if (this.itemsTypeDef.kind &#x3D;&#x3D;&#x3D; PropertyTypology.Scalar) {
+                this.containsScalars &#x3D; true;
+            }
+            if (!isAssigned(this.title)) {
+                this.title &#x3D; itemType.title;
+            }
+        } else if (TmapArrayItem.Matches(this.items as AnyDef)) {
+            const atype &#x3D; TypeFactory.TYPEDEF(this.items as ArrayDef) as AType;
+            this.itemsTypeDef &#x3D; new TmapArrayItem(atype);
+            if (!isAssigned(this.title)) {
+                this.title &#x3D; atype.title;
+            }
+            this.size +&#x3D; atype.size;
+        }
+    }
+
+    // #endregion Constructors
+
+    // #region Public Accessors
+
+    get isMultiDimension(): boolean {
+        return this.itemsTypeDef instanceof TmapArrayItem;
+    }
+
+    // #endregion Public Accessors
+
+    // #region Public Methods
+
+    defaultValue(): any {
+        const obj &#x3D; {};
+        return MetadataHelper.getTypeInfoSafe(obj, this).obj;
+    }
+
+    fillValidationSummary(
+        objErrors: StringMap,
+        summary: RuntimeSummary,
+        path: string
+    ): RuntimeSummary {
+        if (isObjAssigned(objErrors)) {
+            const objPath &#x3D; path ?? PATH_ROOT;
+            for (const errorIndex in objErrors) {
+                if (errorIndex &#x3D;&#x3D;&#x3D; &#x27;_&#x27;) {
+                    const arrayErrors &#x3D; objErrors[&#x27;_&#x27;];
+                    for (const arrayErrorTypology in arrayErrors) {
+                        if ([&#x27;_badtype&#x27;, &#x27;_mapMinlength&#x27;, &#x27;_mapMaxlength&#x27;].includes(arrayErrorTypology)) {
+                            const errorArgs &#x3D; arrayErrors[arrayErrorTypology];
+                            const msg &#x3D; RuntimeError.errorText(arrayErrorTypology, errorArgs);
+                            summary.push(
+                                new RuntimeMessage(
+                                    msg,
+                                    objPath,
+                                    arrayErrorTypology,
+                                    ElementMessageType.Error
+                                )
+                            );
+                        }
+                    }
+                } else if (this.containsScalars) {
+                    const itemPath &#x3D; objPath + PATH_NEXT + errorIndex;
+                    for (const itemErrorTypology in objErrors[errorIndex]) {
+                        const errorArgs &#x3D; objErrors[errorIndex][itemErrorTypology];
+                        const msg &#x3D; &#x60;${errorIndex}: ${RuntimeError.errorText(itemErrorTypology, errorArgs)}&#x60;;
+                        summary.push(
+                            new RuntimeMessage(
+                                msg,
+                                itemPath,
+                                itemErrorTypology,
+                                ElementMessageType.Error
+                            )
+                        );
+
+                    }
+                }
+            }
+        }
+        return summary;
+    }
+
+    options(): ArrayDef {
+        return {
+            type: &#x27;array&#x27;,
+            title: this.title,
+            minlength: this.minlength,
+            maxlength: this.maxlength,
+            items: this.items
+        };
+    }
+
+    prepare(map: any, parent?: any, path: string &#x3D; PATH_ROOT) {
+        if (map) {
+            const notPrepared &#x3D; MetadataHelper.isNotPrepared(map);
+            const objInfo &#x3D; MetadataHelper.getTypeInfoSafe(map, this);
+     
+            if (parent &amp;&amp; (notPrepared || objInfo.detached)) {
+                const parentInfo &#x3D; MetadataHelper.getTypeInfo(parent)!;
+                if (path &#x3D;&#x3D;&#x3D; PATH_ROOT) {
+                    path &#x3D; PATH_UNASSIGNED;
+                }
+                objInfo.setParent(path, parentInfo);
+                
+            } else if (!parent &amp;&amp; (notPrepared || objInfo.detached)) {
+                objInfo.setPath(PATH_ROOT);
+            }
+            if (notPrepared) {
+                const keys &#x3D; Object.keys(map);
+                if (isArrayAssigned(keys)) {
+                    keys.forEach((property) &#x3D;&gt; {
+                        const mapChild &#x3D; map[property];
+                        this.itemsTypeDef!.prepare(mapChild, map, property);
+                    });
+                }
+            }
+        }
+    }
+
+    public isNew(obj: any): boolean {
+        return isBlank(obj) || Object.keys(obj).length &#x3D;&#x3D;&#x3D; 0;
+    }
+
+    propType(): string {
+        return &#x27;?&#x27;; // TODO TO_IMPLEMENT
+    }
+
+    unprepare(obj: any) {
+        if (obj &amp;&amp; typeof obj &#x3D;&#x3D;&#x3D; &#x27;object&#x27;) {
+            const objInfo &#x3D; MetadataHelper.getTypeInfo(obj);
+            if (objInfo) {
+                const itemTypeDef &#x3D; this.itemsTypeDef!;
+                if (itemTypeDef!.kind !&#x3D;&#x3D; PropertyTypology.Scalar) {
+                    const keys &#x3D; Object.keys(obj);
+                    keys.forEach((property) &#x3D;&gt; itemTypeDef.unprepare(obj[property]));
+                }
+                objInfo.release();
+                MetadataHelper.clearTypeInfo(obj);
+            }
+        }
+    }
+
+    public validate(
+        target: any,
+        scope: ValidationScopes &#x3D; ValidationScopes.State,
+        scopeRef?: any
+    ): ValidationState {
+
+        const validationContext &#x3D; isViewElement(target)
+            ? (target.$validation as ListValidationState)
+            : new ListValidationState();
+
+        if (!validationContext.initialized || scope !&#x3D;&#x3D; ValidationScopes.State) {
+            if (asObject(target)) {
+                const keys &#x3D; Object.keys(target).filter(
+                    (k) &#x3D;&gt;
+                        typeof target[k] &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp;
+                        !k.startsWith(&#x27;_&#x27;) &amp;&amp;
+                        !k.endsWith(&#x27;_&#x27;) &amp;&amp;
+                        !k.startsWith(&#x27;$&#x27;) &amp;&amp;
+                        !k.endsWith(&#x27;$&#x27;)
+                );
+
+                const mapMinlength &#x3D;
+                    keys.length &lt; this.minlength
+                        ? {actualLength: keys.length, minlength: this.minlength}
+                        : undefined;
+                validationContext.setItemError(&#x27;_&#x27;, &#x27;mapMinlength&#x27;, mapMinlength);
+
+                const mapMaxlength &#x3D;
+                    this.maxlength &amp;&amp; keys.length &gt; this.maxlength
+                        ? {actualLength: keys.length, maxlength: this.maxlength}
+                        : undefined;
+                validationContext.setItemError(&#x27;_&#x27;, &#x27;mapMaxlength&#x27;, mapMaxlength);
+
+                if(scope &#x3D;&#x3D;&#x3D; ValidationScopes.RemoveChild){
+                    validationContext.setItemErrors(scopeRef, undefined);
+                }else {
+                    this.itemsTypeDef!.validate(validationContext, target, scope);
+                }
+                
+            } else {
+                validationContext.setItemError(&#x27;_&#x27;, &#x27;_badtype&#x27;, {typedef: &#x27;Map&#x27;});
+            }
+        }
+       
+        if (asObject(target) &amp;&amp; isObjAssigned(this.rules)) {
+             
+                const keys &#x3D; Object.keys(target).filter(
+                    (k) &#x3D;&gt;
+                        typeof target[k] &#x3D;&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp;
+                        !k.startsWith(&#x27;_&#x27;) &amp;&amp;
+                        !k.endsWith(&#x27;_&#x27;) &amp;&amp;
+                        !k.startsWith(&#x27;$&#x27;) &amp;&amp;
+                        !k.endsWith(&#x27;$&#x27;)
+                );
+
+            
+                for (const [ruleTarget, validationRule] of Object.entries(this.rules)) {
+                    if (isAssigned(validationRule) &amp;&amp; keys.includes(ruleTarget)) {
+
+                        const prerequisits &#x3D; [ruleTarget, ...toArray(validationRule.prerequisits)];
+                        if (validationContext.matchPrerequisits(prerequisits)) {
+                            validationContext.setItemErrors(
+                                ruleTarget,
+                                validationRule!.rule(target)
+                            );
+                        }
+                    } else if (ruleTarget &#x3D;&#x3D;&#x3D; &#x27;_&#x27;) {
+                        const prerequisits &#x3D; [...toArray(validationRule.prerequisits)];
+                        if (validationContext.matchPrerequisits(prerequisits)) {
+                            validationContext.setItemErrors(
+                                &#x27;_&#x27;,
+                                validationRule!.rule(target)
+                            );
+                        }
+                    }
+                }
+                
+        }
+        
+        return validationContext;
+    }
+
+    // #endregion Public Methods
+}
+
+MapTypeFactory.InitializeConstructor(Tmap);
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'class';
+            var COMPODOC_CURRENT_PAGE_URL = 'Tmap.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

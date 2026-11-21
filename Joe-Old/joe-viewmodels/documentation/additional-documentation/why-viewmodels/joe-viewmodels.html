@@ -1,0 +1,300 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>joe-viewmodels documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+	   <link rel="stylesheet" href="../../styles/style.css">
+        <link rel="stylesheet" href="../../styles/dark.css">
+        <link rel="stylesheet" href="../../styles/vagrant.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../../" class="navbar-brand">joe-viewmodels documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content additional-page">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1>JOE ViewModel</h1>
+<p> The two first use cases you face when you have to manage a <code>Model</code> are</p>
+<ul>
+<li>publishing the data</li>
+<li>rule its lifecycle</li>
+</ul>
+<p>It means :</p>
+<ul>
+<li>Handling an identity of a <code>Model</code>:<ul>
+<li>Does it already exists or should you fetch it?</li>
+</ul>
+</li>
+<li>Is a <code>Model</code> loaded ?,</li>
+<li>How a <code>Model</code> should be loaded ?.<ul>
+<li>How to handle <code>Model</code> dependencies...</li>
+</ul>
+</li>
+<li>When a <code>Model</code> should be release ,</li>
+</ul>
+<p>At least those features are enougth to justify the need of a dedicated class (cf. SOLID).</p>
+<p>If you do remember this pattern has been existing for many years... it was called <code>ViewModel</code>.</p>
+<h2>ViewModel Manager</h2>
+<p>Since a ViewModel is a class designed to publish a <code>Model</code> the big picture of an application is the following:</p>
+<p><img src="../../additional-img/joe-app-architecture.png" alt="flow diagram" class="img-responsive"></p>
+<p>User navigation relies on a rooting engine:</p>
+<ul>
+<li>For a <code>route</code> one to many  <code>Resolver</code> is/are instanciated to provide one to many <code>ViewModel</code> into a Data message that is expected by a specific UI Component.</li>
+<li>To do so the <code>Resolver.s</code> relies on a <code>ViewModel Manager</code> singleton that rules all the active <code>ViewModels</code>.</li>
+<li>When the <code>ViewModel Manager</code> can&#39;t provide an exiting <code>ViewModels</code> it instanciate the one that is expected.</li>
+<li>Once a <code>Resolver</code> get its <code>ViewModels</code> it insure its loading status (can triger a chain of dependencies).</li>
+<li>When a <code>ViewModel</code> load its <code>Model</code> the process is asynchronous and relies on continuation (no async await) to allow the <code>Routing engine</code> continue.</li>
+<li>When a UI Component is instanciate it received via the routing framework the <code>ViewModel.s</code> it needs.<ul>
+<li>It just have to bind its UI on it/them.</li>
+</ul>
+</li>
+<li>Each <code>navigation</code> updates the <code>ViewModel Manager&#39;s</code> state according the current.s UI Component of each <code>outlet.s</code>.<ul>
+<li>The <code>ViewModel Manager</code> doesn&#39;t rely on a pure <code>smart pointer</code> logic it is extended with two other principles:<ul>
+<li>A <code>ViewModel</code> that is editing stay active until it is commited or cancelled,</li>
+<li>A <code>ViewModel</code> enforce a <code>Validity Date</code> pattern that keep it active for a certain period once unused...</li>
+</ul>
+</li>
+<li>This strategy not only optimize user&#39;s navigation but it also autorize <code>context switching</code>:<ul>
+<li>An user is no more stick to its <code>editing form</code>under the penalty to loose its work.</li>
+<li><em>Making a round trip navigation to check an info and retrieving your UI as it was is a built in feature of Joe.</em></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2>ViewModel Overview</h2>
+<p>The primary goal of a <code>ViewModel is to publish a </code>Model`:</p>
+<ul>
+<li><p><strong>Turn a <code>JSON Model</code> statically typed  as <code>T</code> into a <code>Domain Model&lt; T &gt;</code>  class also typed as <code>T</code> but enabling the following features:</strong></p>
+</li>
+<li><p>Customization:</p>
+<ul>
+<li><p>a <code>JSON Dto</code> is a pure data object (aka DTO) when <code>Business Model</code> often requires specialized functions to read or write data:</p>
+<ul>
+<li><code>View Element&lt; T &gt;</code> is the place to declare these specific methods or properties.</li>
+</ul>
+</li>
+<li><p>You can have 3 different flavors of <code>View Element</code>:</p>
+<ul>
+<li>Objview&lt; T &gt;: an object <code>View Element</code> implementing T,</li>
+<li>Setview&lt; T &gt;: an array <code>View Element</code> of T,</li>
+<li>Mapview&lt; T &gt;: a dictionnary <code>View Element</code> of T,</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../additional-img/joe-view.png" alt="flow diagram" class="img-responsive"></p>
+<ul>
+<li><p><code>Type Element</code> validation</p>
+<ul>
+<li>Validation relies on a <code>Type Element</code> definition (Cf. enhanced Json Schema ) that matches <code>T</code> Typescript interface.</li>
+<li>For performance reason <code>Validation</code> can be scoped to a single property change or to the global state.</li>
+</ul>
+</li>
+<li><p><code>Element Model</code> serialization </p>
+<ul>
+<li>Dispite the fact that a any <code>View Element</code> can be enhanced with custom functions and properties,
+a <code>View Element</code> expose an $json() function that return its current state as a pure <code>JSON element</code> matching <code>T</code> interface.</li>
+</ul>
+</li>
+<li><p><code>ChangeSet</code> management:</p>
+<ul>
+<li>As long a property is unchanged a <code>View Element</code> reads the value on its <em>source</em>  (<code>JSON element</code>),</li>
+<li>As soon a <code>View Element</code> is editing it expose an <code>$editor</code> that publish all properties &amp; behaviours needed by an edition.<ul>
+<li>Once a property is modified its new value is spare at the <code>View Element Editor</code> level.</li>
+<li>On <code>endEdit()</code> or <code>cancelEdit()</code> the  <code>Editor</code> is released what free all resources used for edition <ul>
+<li>NB: On <code>endEdit()</code> all the changes are apply to  the <em>source</em>  (<code>JSON instance)</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2>Summary</h2>
+<p>The <code>View Architecture</code> has a low memory footprint because it is not <code>cloning</code> the existing <code>JSON Graph</code>, it just create a <code>View of T</code> as a <code>Proxy</code>.</p>
+<ul>
+<li>On a <code>View Model</code> only the root element is instanciated, all children <code>View Elements </code> are instanciated upon <code>Graph navigation</code>.</li>
+</ul>
+<p> <a href="./viewmodel-02-typology.html"><strong>Next...</strong></a></p>
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 2;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'additional-page';
+            var COMPODOC_CURRENT_PAGE_URL = 'joe-viewmodels.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../../js/libs/custom-elements.min.js"></script>
+       <script src="../../js/libs/lit-html.js"></script>
+
+       <script src="../../js/menu-wc.js" defer></script>
+       <script nomodule src="../../js/menu-wc_es5.js" defer></script>
+
+       <script src="../../js/libs/bootstrap-native.js"></script>
+
+       <script src="../../js/libs/es6-shim.min.js"></script>
+       <script src="../../js/libs/EventDispatcher.js"></script>
+       <script src="../../js/libs/promise.min.js"></script>
+
+       <script src="../../js/compodoc.js"></script>
+
+       <script src="../../js/tabs.js"></script>
+       <script src="../../js/menu.js"></script>
+       <script src="../../js/libs/clipboard.min.js"></script>
+       <script src="../../js/libs/prism.js"></script>
+       <script src="../../js/sourceCode.js"></script>
+          <script src="../../js/search/search.js"></script>
+          <script src="../../js/search/lunr.min.js"></script>
+          <script src="../../js/search/search-lunr.js"></script>
+          <script src="../../js/search/search_index.js"></script>
+       <script src="../../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

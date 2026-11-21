@@ -1,0 +1,12 @@
+{
+    "name": "joe-viewmodels",
+    "version": "1.0.0",
+    "devDependencies": {
+        "@angular-builders/jest": "^18.0.0",
+        "@types/jest": "^29.5.1",
+        "jest": "^29.7.0"
+    },
+    "scripts": {
+        "doc": "rimraf documentation && npx compodoc -p tsconfig.doc.json -a additional-img --theme vagrant --includes additional-doc"
+    }
+}

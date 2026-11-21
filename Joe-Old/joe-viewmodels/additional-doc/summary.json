@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Why ViewModels",
+        "file": "index.md",
+        "children": [
+            {
+                "title": "Joe ViewModels",
+                "file": "./viewmodel/viewmodel-01-overview.md"
+            },
+            {
+                "title": "ViewModels Typology",
+                "file": "./viewmodel/viewmodel-02-typology.md"
+ 
+            }
+        ]
+    }
+]

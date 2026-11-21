@@ -1,0 +1,3433 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>joe-fx documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/vagrant.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">joe-fx documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content class">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Classes</li>
+  <li class="breadcrumb-item" >Tobject</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/lib/types/object.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Type definition for an Object.</p>
+<p>Reminder: An Object is an instance having properties at the opposite of an
+Array that is a set of scalar values or Object references.
+Tobject&lt;T = any&gt; is a class that receives on its constructor a type definition for a specific data interface
+ and a name. It return an Tobtect<T> instance that will enforce the type validation for this scpecific interface.</p>
+
+            </p>
+
+
+            <p class="comment">
+                <h3>Implements</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../interfaces/OType.html" target="_self" >OType</a></code>
+            </p>
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#allProperties" >allProperties</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#asyncrules" >asyncrules</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#containsScalars" >containsScalars</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#extends" >extends</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#index" >index</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#properties" >properties</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#required" >required</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#rules" >rules</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#title" >title</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#type" >type</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Optional</span>
+                                <a href="#viewctor" >viewctor</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_buildObjectType" >_buildObjectType</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_buildObjectTypeIndex" >_buildObjectTypeIndex</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_buildPropertyType" >_buildPropertyType</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Static</span>
+                                <a href="#_importPropertyDefs" >_importPropertyDefs</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#buildIndexObjFromSelectorValue" >buildIndexObjFromSelectorValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#defaultValue" >defaultValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#fillValidationSummary" >fillValidationSummary</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getId" >getId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getIndexObjFromValue" >getIndexObjFromValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getIndexPath" >getIndexPath</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getIndexValue" >getIndexValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getLabel" >getLabel</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getRev" >getRev</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getSortValue" >getSortValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#isNew" >isNew</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#prepare" >prepare</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#setIndex" >setIndex</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#unprepare" >unprepare</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#validate" >validate</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#validateAsync" >validateAsync</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#withIndex" >withIndex</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(typeDef: <a href="../interfaces/ObjectDef.html" target="_self">ObjectDef&lt;T&gt;</a>, name?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="115" class="link-to-prism">src/lib/types/object.ts:115</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>typeDef</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../interfaces/ObjectDef.html" target="_self" >ObjectDef&lt;T&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>name</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Yes
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allProperties"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>allProperties</b></span>
+                        <a href="#allProperties"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#Properties" target="_self" >Properties&lt;T&gt;</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="90" class="link-to-prism">src/lib/types/object.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="asyncrules"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>asyncrules</b></span>
+                        <a href="#asyncrules"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="96" class="link-to-prism">src/lib/types/object.ts:96</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="containsScalars"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>containsScalars</b></span>
+                        <a href="#containsScalars"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="94" class="link-to-prism">src/lib/types/object.ts:94</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="extends"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Optional</span>
+                        <span ><b>extends</b></span>
+                        <a href="#extends"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/ObjectDef.html" target="_self" >ObjectDef[]</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="99" class="link-to-prism">src/lib/types/object.ts:99</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="index"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Optional</span>
+                        <span ><b>index</b></span>
+                        <a href="#index"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/IndexDef.html" target="_self" >IndexDef</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/lib/types/object.ts:106</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Index definition :
+&#39;id&#39; fields goes fotsthe technical index
+and
+&#39;key&#39; fiels goes for the business index.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="properties"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>properties</b></span>
+                        <a href="#properties"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>PartialPropertiesDef&lt;T&gt;</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="107" class="link-to-prism">src/lib/types/object.ts:107</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="required"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>required</b></span>
+                        <a href="#required"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>(unknown)[]</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">src/lib/types/object.ts:108</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rules"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>rules</b></span>
+                        <a href="#rules"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="109" class="link-to-prism">src/lib/types/object.ts:109</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="title"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>title</b></span>
+                        <a href="#title"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="113" class="link-to-prism">src/lib/types/object.ts:113</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Class name matching the object definition. &#39;title&#39; matches with json schema specs.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="type"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>type</b></span>
+                        <a href="#type"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="114" class="link-to-prism">src/lib/types/object.ts:114</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="viewctor"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Optional</span>
+                        <span ><b>viewctor</b></span>
+                        <a href="#viewctor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#ObjviewConstructor" target="_self" >ObjviewConstructor</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="115" class="link-to-prism">src/lib/types/object.ts:115</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_buildObjectType"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_buildObjectType</b></span>
+                        <a href="#_buildObjectType"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>_buildObjectType(exts: <a href="../interfaces/ObjectDef.html" target="_self">ObjectDef[] | undefined</a>, propertiesInfo: <a href="../miscellaneous/typealiases.html#PropertiesInfo" target="_self">PropertiesInfo</a>, indexInfo: <a href="../interfaces/IndexDef.html" target="_self">IndexDef</a>, required: (unknown)[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="728"
+                                    class="link-to-prism">src/lib/types/object.ts:728</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a PropertyInfo into a PropertiesInfo form one or few ObjectDef</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>exts</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ObjectDef.html" target="_self" >ObjectDef[] | undefined</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>input ObjectDef</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>propertiesInfo</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#PropertiesInfo" target="_self" >PropertiesInfo</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>global PropertirsInfo context</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>indexInfo</td>
+                                            <td>
+                                                            <code><a href="../interfaces/IndexDef.html" target="_self" >IndexDef</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>extra indefInfo</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>required</td>
+                                            <td>
+                                                        <code>(unknown)[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_buildObjectTypeIndex"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_buildObjectTypeIndex</b></span>
+                        <a href="#_buildObjectTypeIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>_buildObjectTypeIndex(index: <a href="../interfaces/IndexDef.html" target="_self">IndexDef</a>, def?: <a href="../interfaces/IndexDef.html" target="_self">IndexDef</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="754"
+                                    class="link-to-prism">src/lib/types/object.ts:754</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Merge any inherited or new index definition or index property.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="../interfaces/IndexDef.html" target="_self" >IndexDef</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>: Index Option.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>def</td>
+                                            <td>
+                                                            <code><a href="../interfaces/IndexDef.html" target="_self" >IndexDef</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>: Index definition.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>: Index definition.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_buildPropertyType"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_buildPropertyType</b></span>
+                        <a href="#_buildPropertyType"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>_buildPropertyType(propertiesDef: PartialPropertiesDef<T>, propertiesInfo: <a href="../miscellaneous/typealiases.html#PropertiesInfo" target="_self">PropertiesInfo</a>, required: (unknown)[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="774"
+                                    class="link-to-prism">src/lib/types/object.ts:774</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Merge input properties definition into propertiesInfo map.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>propertiesDef</td>
+                                            <td>
+                                                        <code>PartialPropertiesDef&lt;T&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>: properties definition.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>propertiesInfo</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#PropertiesInfo" target="_self" >PropertiesInfo</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>: property definition collector.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>required</td>
+                                            <td>
+                                                        <code>(unknown)[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_importPropertyDefs"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Static</span>
+                        <span ><b>_importPropertyDefs</b></span>
+                        <a href="#_importPropertyDefs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>_importPropertyDefs(source: <a href="../interfaces/OType.html" target="_self">OType&lt;any&gt;</a>, propertiesInfo: <a href="../miscellaneous/typealiases.html#PropertiesInfo" target="_self">PropertiesInfo</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="711"
+                                    class="link-to-prism">src/lib/types/object.ts:711</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Merge source properties into propertiesInfo map.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>source</td>
+                                            <td>
+                                                            <code><a href="../interfaces/OType.html" target="_self" >OType&lt;any&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>: source object type.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>propertiesInfo</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#PropertiesInfo" target="_self" >PropertiesInfo</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>: property definition collector.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildIndexObjFromSelectorValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>buildIndexObjFromSelectorValue</b></span>
+                        <a href="#buildIndexObjFromSelectorValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildIndexObjFromSelectorValue(value: string | number | (string | number)[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="168"
+                                    class="link-to-prism">src/lib/types/object.ts:168</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>return the index object</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">index definition is { id: &#39;id&#39;}
+input `keyDef` is 5
+return will be { id: 5 };
+```html
+index definition is { id: [&#39;lastName&#39;, &#39;firstName&#39;]}
+input `keyDef` is [&#39;Doe&#39;, &#39;Jhon&#39; ]
+return will be { lastName: &#39;Doe&#39;, firstName: &#39;Jhon&#39;};
+```html
+index definition is { id: [&#39;name&gt;lastName&#39;, &#39;name&gt;firstName&#39;]}
+input `keyDef` is [&#39;Doe&#39;, &#39;Jhon&#39; ]
+return will be { &#39;name&gt;lastName&#39;: &#39;Doe&#39;, &#39;name&gt;firstName&#39;: &#39;Jhon&#39;};</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                        <code>string | number | (string | number)[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="defaultValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>defaultValue</b></span>
+                        <a href="#defaultValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>defaultValue()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="179"
+                                    class="link-to-prism">src/lib/types/object.ts:179</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fillValidationSummary"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>fillValidationSummary</b></span>
+                        <a href="#fillValidationSummary"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>fillValidationSummary(objErrors: <a href="../interfaces/StringMap.html" target="_self">StringMap</a>, summary: <a href="../classes/RuntimeSummary.html" target="_self">RuntimeSummary</a>, path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="196"
+                                    class="link-to-prism">src/lib/types/object.ts:196</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>objErrors</td>
+                                            <td>
+                                                            <code><a href="../interfaces/StringMap.html" target="_self" >StringMap</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>summary</td>
+                                            <td>
+                                                            <code><a href="../classes/RuntimeSummary.html" target="_self" >RuntimeSummary</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>path</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/RuntimeSummary.html" target="_self" >RuntimeSummary</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getId"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getId</b></span>
+                        <a href="#getId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getId(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="273"
+                                    class="link-to-prism">src/lib/types/object.ts:273</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Enforce single index value retrieval or raise an error</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string | number</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getIndexObjFromValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getIndexObjFromValue</b></span>
+                        <a href="#getIndexObjFromValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getIndexObjFromValue(obj: any | any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="297"
+                                    class="link-to-prism">src/lib/types/object.ts:297</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Return index obj {id: &#39;xxx&#39;} from &#39;xxx&#39;</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                        <code>any | any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>from where index should be extract;</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#JsonObj" target="_self" >JsonObj</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getIndexPath"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getIndexPath</b></span>
+                        <a href="#getIndexPath"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getIndexPath(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, index?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="331"
+                                    class="link-to-prism">src/lib/types/object.ts:331</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>return the pointer segment that to identify <code>obj</code> in a collection.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">index definition is { id: &#39;id&#39;}
+input obj is { id: 5, firstName: &#39;Jhon&#39;, &#39;lastName&#39;: &#39;Doe&#39;}
+return will be &#39;(#5)&#39; };
+```html
+index definition is { id: [&#39;lastName&#39;, &#39;firstName&#39;]}
+input obj is { id: 5, firstName: &#39;Jhon&#39;, &#39;lastName&#39;: &#39;Doe&#39;}
+return will be &#39;(Doe, Jhon)&#39; };</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>reference the index path shoud identify,</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>: default position index as fallback.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getIndexValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getIndexValue</b></span>
+                        <a href="#getIndexValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getIndexValue(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="364"
+                                    class="link-to-prism">src/lib/types/object.ts:364</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Return the index values for an element</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">- index definition is { id: &#39;id&#39;}
+- input obj is { id: 5, firstName: &#39;Jhon&#39;, &#39;lastName&#39;: &#39;Doe&#39;}
+return will be 5;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-html">- index definition is { id: [&#39;lastName&#39;, &#39;firstName&#39;]}
+- input obj is { id: 5, firstName: &#39;Jhon&#39;, &#39;lastName&#39;: &#39;Doe&#39;}
+return will be [&#39;Doe&#39;, &#39;Jhon&#39; ];</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>null | string | number | []</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getLabel"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getLabel</b></span>
+                        <a href="#getLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getLabel(obj: T)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="384"
+                                    class="link-to-prism">src/lib/types/object.ts:384</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                        <code>T</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRev"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getRev</b></span>
+                        <a href="#getRev"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getRev(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="412"
+                                    class="link-to-prism">src/lib/types/object.ts:412</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Return the revision value of the input instance</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">- index definition is { id: &#39;id&#39;, rev: &#39;lastModificationDate&#39;}
+- input obj is { id: 5, lastModificationDate: &#39;2023-01-01T01:01:01&#39;, ...}
+return will be &#39;2023-01-01T01:01:01&#39;;</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>reference</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>null | string | number</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>revison value, empty string if none, should be a string or a number.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getSortValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getSortValue</b></span>
+                        <a href="#getSortValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getSortValue(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="418"
+                                    class="link-to-prism">src/lib/types/object.ts:418</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>null | string | number | []</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isNew"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isNew</b></span>
+                        <a href="#isNew"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isNew(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="443"
+                                    class="link-to-prism">src/lib/types/object.ts:443</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Is the input obj a new created intance or is it loaded from the persistance layer</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>new created instance flag.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="prepare"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>prepare</b></span>
+                        <a href="#prepare"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>prepare(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, parent?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="473"
+                                    class="link-to-prism">src/lib/types/object.ts:473</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This method visit an Object graph and set for each Element (Object or Array) <a href="an Element metadata ">IDataInfo.html</a> through a Symbol property.
+Using a Symbol won&#39;t alter its Json serialization
+The new DataInfo property provides several information about the json node type definiton:</p>
+<ul>
+<li>The type instance that rule the data object</li>
+<li>A reference to its parent if any</li>
+<li>The path that identify the node in the json hierarchy</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>parent</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                                    <p>parent instance if any (optional).</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>path</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>PATH_ROOT</code>
+                                            </td>
+
+                                            <td>
+                                                    <p>the path route of the current node in the hierarchy.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setIndex"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>setIndex</b></span>
+                        <a href="#setIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setIndex(index: <a href="../interfaces/IndexDef.html" target="_self">IndexDef</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="509"
+                                    class="link-to-prism">src/lib/types/object.ts:509</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fluent index setting function</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="../interfaces/IndexDef.html" target="_self" >IndexDef</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="unprepare"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>unprepare</b></span>
+                        <a href="#unprepare"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>unprepare(obj: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="518"
+                                    class="link-to-prism">src/lib/types/object.ts:518</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Remove type metadata for the input object instance</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>obj</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>instance having been | prepare<a href="prepare">prepare</a></p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validate"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>validate</b></span>
+                        <a href="#validate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validate(subject: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, scope: <a href="../miscellaneous/enumerations.html#ValidationScopes" target="_self">ValidationScopes</a>, scopeRef?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="541"
+                                    class="link-to-prism">src/lib/types/object.ts:541</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Validate &#39;subject&#39; as &#39;T&#39; type definition</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>subject</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                                    <p>input instace to validate</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>scope</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/enumerations.html#ValidationScopes" target="_self" >ValidationScopes</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>ValidationScopes.State</code>
+                                            </td>
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>scopeRef</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                                    <p>(optional) extra parameter required by some validation scope</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/ValidationState.html" target="_self" >ValidationState</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>undefined when ok other why a map of the property in error <a href="core#validations#ValidationState"> Validation Map</a>,</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateAsync"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>validateAsync</b></span>
+                        <a href="#validateAsync"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validateAsync(subject: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, scope: <a href="../miscellaneous/enumerations.html#ValidationScopes" target="_self">ValidationScopes</a>, scopeRef?: string | boolean | object)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="633"
+                                    class="link-to-prism">src/lib/types/object.ts:633</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Check the validity of an object instance on the current schema.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>subject</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                                    <p>instance to validate (required).</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>scope</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/enumerations.html#ValidationScopes" target="_self" >ValidationScopes</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>ValidationScopes.State</code>
+                                            </td>
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>scopeRef</td>
+                                            <td>
+                                                        <code>string | boolean | object</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>ValidationResult, map of errors by property name;</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+            <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="withIndex"></a>
+                        <span class="name"><b>withIndex</b><a href="#withIndex"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>withIndex()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="148" class="link-to-prism">src/lib/types/object.ts:148</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    asObject,
+    asString,
+    isAssigned,
+    isStringAssigned,
+    MetadataHelper,
+    readTypeName,
+    RuntimeMessage,
+    RuntimeSummary,
+    PATH_LOCAL,
+    PATH_ROOT,
+    AType,
+    AnyDef,
+    BaseType,
+    IndexDef,
+    MType,
+    OType,
+    ObjectDef,
+    ObjviewConstructor,
+    PropertiesInfo,
+    PropertyTypology,
+    StringMap,
+    ValidationRule,
+    Properties,
+    ElementValidationState,
+    PartialPropertiesDef,
+    readPath,
+    PATH_NEXT,
+    isViewElement,
+    AsyncValidationRule,
+    XType,
+    XObjectDef,
+    Property,
+    ElementTypeBehaviour,
+    JsonObj,
+    isArray,
+    isBlank,
+    asArray,
+    ValidationState,
+    ASYNCRULE_RUNNING_ERROR,
+    isObjAssigned,
+    normalizePath,
+    PATH_UNASSIGNED,
+    encodeSelector,
+    wrapAsIndexSelector,
+    ValidationScopes,
+    RuntimeError,
+    ElementNotifications,
+    toPath,
+    ElementMessageType,
+    toArray,
+    isDataAssigned
+} from &#x27;../core&#x27;;
+
+import {TobjectArrayItemProperty} from &#x27;./object-property.array&#x27;;
+import {TobjectMapProperty} from &#x27;./object-property.map&#x27;;
+import {TobjectSimpleProperty} from &#x27;./object-property.simple&#x27;;
+import {TypeFactory} from &#x27;./factory-type&#x27;;
+import {ObjectTypeFactory} from &#x27;./factory-otype&#x27;;
+import {TxobjectSimpleProperty} from &#x27;./object-property.xsimple&#x27;;
+import {corelateValidationWithParents} from &#x27;./common&#x27;;
+
+
+function asSimplePath(path: string): string {
+    return path.lastIndexOf(PATH_NEXT) &lt; 2 &amp;&amp; path.startsWith(PATH_LOCAL + PATH_NEXT)
+        ? path.substring(2)
+        : path;
+}
+
+RuntimeError.register(&#x27;asyncrule&#x27;, (args) &#x3D;&gt; {
+    return args[&#x27;running&#x27;] &#x3D;&#x3D;&#x3D; true
+        ? &#x60;Asynchronous validation is running...&#x60;
+        : &#x60;Runtime Error: ${args[&#x27;error&#x27;]}&#x60;;
+});
+
+RuntimeError.register(&#x27;_indexrule&#x27;, (args) &#x3D;&gt; {
+    return &#x60;Is not unique...&#x60;;
+});
+
+/**
+ * Type definition for an Object.
+ *
+ * Reminder: An Object is an instance having properties at the opposite of an
+ * Array that is a set of scalar values or Object references.
+ * Tobject&lt;T &#x3D; any&gt; is a class that receives on its constructor a type definition for a specific data interface
+ *  and a name. It return an Tobtect&lt;T&gt; instance that will enforce the type validation for this scpecific interface.
+ * @param typeDef {ObjectDef&lt;T&gt;} type definition for the data interface T
+ */
+export class Tobject&lt;T &#x3D; any&gt; implements OType&lt;T&gt; {
+    public readonly allProperties: Properties&lt;T&gt;;
+    /**
+     * 
+     */
+    public readonly containsScalars: boolean;
+
+    public asyncrules: {[P in keyof T]?: AsyncValidationRule&lt;T&gt;} &amp; {
+        _?: AsyncValidationRule&lt;T&gt;;
+    };
+    public extends?: ObjectDef[];
+    /**
+     * Index definition :
+     * &#x27;id&#x27; fields goes fotsthe technical index
+     * and
+     * &#x27;key&#x27; fiels goes for the business index.
+     */
+    public index?: IndexDef;
+    public properties: PartialPropertiesDef&lt;T&gt;;
+    public required: (keyof T)[];
+    public rules: {[P in keyof T]?: ValidationRule&lt;T&gt;} &amp; {_?: ValidationRule&lt;T&gt;};
+    /**
+     * Class name matching the object definition. &#x27;title&#x27; matches with json schema specs.
+     */
+    public title: string;
+    public type: &#x27;object&#x27;;
+    public viewctor?: ObjviewConstructor;
+
+    constructor(typeDef: ObjectDef&lt;T&gt;, name?: string) {
+        this.type &#x3D; &#x27;object&#x27;;
+        this.containsScalars &#x3D; false;
+        this.title &#x3D; name || typeDef.title;
+        this.required &#x3D; typeDef.required;
+        this.properties &#x3D; typeDef.properties;
+        this.rules &#x3D; {};
+        this.asyncrules &#x3D; {};
+        const propertiesInfo: PropertiesInfo &#x3D; {};
+        const indexInfo: IndexDef &#x3D; {id: &#x27;&#x27;};
+        this._buildObjectType(typeDef.extends, propertiesInfo, indexInfo, this.required);
+        this._buildPropertyType(typeDef.properties, propertiesInfo, this.required);
+
+        this._buildObjectTypeIndex(indexInfo, typeDef.index);
+
+        const propNames &#x3D; Object.keys(propertiesInfo);
+        const sortedPropNames &#x3D; propNames.sort((a, b) &#x3D;&gt; ~~(a &gt; b));
+        const properties: any &#x3D; {};
+
+        for (let i &#x3D; 0; i &lt; sortedPropNames.length; i++) {
+            const propName &#x3D; sortedPropNames[i]!;
+            const propInfo &#x3D; propertiesInfo[propName];
+            properties[propName] &#x3D; propInfo;
+        }
+        this.allProperties &#x3D; properties;
+
+        if (indexInfo.id) {
+            this.index &#x3D; indexInfo;
+        }
+    }
+
+    public get withIndex(): boolean {
+        return this.index !&#x3D;&#x3D; undefined;
+    }
+
+    /**
+      * return the index object
+      * @example
+      * index definition is { id: &#x27;id&#x27;}
+      * input &#x60;keyDef&#x60; is 5
+      * return will be { id: 5 };
+      * @example
+      * index definition is { id: [&#x27;lastName&#x27;, &#x27;firstName&#x27;]}
+      * input &#x60;keyDef&#x60; is [&#x27;Doe&#x27;, &#x27;Jhon&#x27; ]
+      * return will be { lastName: &#x27;Doe&#x27;, firstName: &#x27;Jhon&#x27;};
+      * * @example
+      * index definition is { id: [&#x27;name&gt;lastName&#x27;, &#x27;name&gt;firstName&#x27;]}
+      * input &#x60;keyDef&#x60; is [&#x27;Doe&#x27;, &#x27;Jhon&#x27; ]
+      * return will be { &#x27;name&gt;lastName&#x27;: &#x27;Doe&#x27;, &#x27;name&gt;firstName&#x27;: &#x27;Jhon&#x27;};
+      * @param keyDef values matching the index definition
+      */
+    public buildIndexObjFromSelectorValue(value: string | number | (string | number)[]): any {
+        const index &#x3D; {} as any;
+        if (asArray&lt;string | number&gt;(value)) {
+            (this.index!.id as string[]).forEach((p, idx) &#x3D;&gt; (index[p] &#x3D; value[idx]));
+        } else {
+            index[this.index!.id[0]!] &#x3D; value;
+        }
+
+        return index;
+    }
+
+    public defaultValue(): any {
+        const json: JsonObj &#x3D; {};
+        MetadataHelper.unsureTypeInfo(json, this);
+        for (const propName in this.allProperties) {
+            if (this.allProperties.hasOwnProperty(propName)) {
+                const propDef &#x3D; this.allProperties[propName];
+                if (propDef.kind &#x3D;&#x3D;&#x3D; PropertyTypology.Scalar) {
+                    json[propName] &#x3D; propDef.defaultValue();
+                } else if (propDef.required) {
+                    json[propName] &#x3D; propDef.defaultValue();
+                }
+            }
+        }
+        // this.prepare(json);
+        return json;
+    }
+
+    public fillValidationSummary(
+        objErrors: StringMap,
+        summary: RuntimeSummary,
+        path: string
+    ): RuntimeSummary {
+        if (isObjAssigned(objErrors)) {
+            for (const propertyName in objErrors) {
+                if (objErrors.hasOwnProperty(propertyName)) {
+                    const propertyErrors &#x3D; objErrors[propertyName];
+                    const propertyType &#x3D; this.properties[propertyName as keyof T];
+                    const propertyPath &#x3D; toPath([path, propertyName]);
+
+                    if (propertyType) {
+                        if (Array.isArray(propertyType)) {
+                            const propSchema0 &#x3D; propertyType[0] as any;
+                            if (propSchema0 &amp;&amp; propSchema0.fillValidationSummary) {
+                                propSchema0.fillValidationSummary(propertyErrors, summary, propertyPath);
+                            }
+                        } else {
+                            const schema &#x3D; propertyType as any;
+                            if (schema.fillValidationSummary) {
+                                schema.fillValidationSummary(propertyErrors, summary, propertyPath);
+                            } else {
+                                for (const propertyTypology in propertyErrors) {
+                                    if (propertyErrors.hasOwnProperty(propertyTypology)) {
+                                        const errorArgs &#x3D; propertyErrors[propertyTypology];
+                                        const msg &#x3D; RuntimeError.errorText(propertyTypology, errorArgs);
+                                        summary.push(
+                                            new RuntimeMessage(
+                                                msg,
+                                                path,
+                                                propertyName,
+                                                ElementMessageType.Error
+                                            )
+                                        );
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        // const errorDef &#x3D; propertyErrors._;
+
+                        // const msg &#x3D; RuntimeError.errorText(propertyName, propertyErrors);
+                        // summary.push(
+                        //     new RuntimeMessage(
+                        //         msg,
+                        //         path, 
+                        //         propertyName,
+                        //         ElementMessageType.Error
+                        //     )
+                        // );
+
+                        const selfErrors &#x3D; objErrors[&#x27;_&#x27;];
+                        for (const selfErrorTypology in selfErrors) {
+                            const errorArgs &#x3D; selfErrors[selfErrorTypology];
+                            const msg &#x3D; RuntimeError.errorText(selfErrorTypology, errorArgs);
+                            summary.push(
+                                new RuntimeMessage(
+                                    msg,
+                                    path,
+                                    propertyName,
+                                    ElementMessageType.Error
+                                )
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        return summary;
+    }
+
+    /**
+     * Enforce single index value retrieval or raise an error
+     * @param obj 
+     * @returns 
+     */
+    public getId(obj: any): string | number {
+        if (!this.withIndex) {
+            throw new Error(&#x27;No index definition for the current Element Type!&#x27;);
+        }
+        const idDef &#x3D; this.index!.id;
+
+        if (idDef) {
+            if (asString(idDef)) {
+                return readPath&lt;string | number&gt;(obj, normalizePath(idDef))!;
+            } else {
+                if (idDef.length &#x3D;&#x3D;&#x3D; 1) {
+                    return readPath&lt;string | number&gt;(obj, normalizePath(idDef[0]!))!;
+                } else {
+                    throw console.error(&#x27;Doc is a single id value !&#x27;);
+                }
+            }
+        }
+        throw new Error(&#x27;Doc is a single id value !&#x27;);
+    }
+
+    /**
+     * Return index obj {id: &#x27;xxx&#x27;} from &#x27;xxx&#x27;
+     * @param obj from where index should be extract;
+     */
+    public getIndexObjFromValue(obj: any | any[]): JsonObj {
+        const index: StringMap&lt;any&gt; &#x3D; {};
+        const idDef &#x3D; this.index!.id;
+        if (!idDef) {
+            throw new Error(&#x27;No index for &#x27; + this.title);
+        } else if (asString(idDef)) {
+            index[normalizePath(idDef)] &#x3D; obj;
+        } else {
+            if (idDef.length &#x3D;&#x3D;&#x3D; 1) {
+                const normalizedPath &#x3D; normalizePath(idDef[0]!);
+                index[normalizedPath] &#x3D; isArray(obj) ? obj[0] : obj;
+            } else {
+                const idValues &#x3D; obj as any[];
+                idDef.forEach((idName, idx) &#x3D;&gt; {
+                    index[asSimplePath(idName)] &#x3D; idValues[idx];
+                });
+            }
+        }
+        return index;
+    }
+
+    /**
+     * return the pointer segment that to identify &#x60;obj&#x60; in a collection. 
+     * @example
+     * index definition is { id: &#x27;id&#x27;}
+     * input obj is { id: 5, firstName: &#x27;Jhon&#x27;, &#x27;lastName&#x27;: &#x27;Doe&#x27;}
+     * return will be &#x27;(#5)&#x27; };
+     * @example
+     * index definition is { id: [&#x27;lastName&#x27;, &#x27;firstName&#x27;]}
+     * input obj is { id: 5, firstName: &#x27;Jhon&#x27;, &#x27;lastName&#x27;: &#x27;Doe&#x27;}
+     * return will be &#x27;(Doe, Jhon)&#x27; };
+     * @param obj reference the index path shoud identify,
+     * @param index: default position index as fallback.
+     */
+    public getIndexPath(obj: any, index?: number): string {
+        const isView &#x3D; isViewElement(obj);
+
+        if (!this.withIndex) {
+            return index &#x3D;&#x3D;&#x3D; undefined ? &#x27;&#x27; : &#x60;${index}&#x60;;
+        }
+
+        const indexVal &#x3D; this.getIndexValue(obj);
+
+        if (indexVal &#x3D;&#x3D;&#x3D; null) {
+            const info &#x3D; isView ? obj.$json() : JSON.stringify(obj, null, 2);
+            const errorText &#x3D; &#x60;Index value is null on &quot;${this.title}&quot; instance: ${info}&#x60;;
+            throw new Error(errorText);
+        }
+
+        return wrapAsIndexSelector(encodeSelector(indexVal));
+    }
+
+    /**
+     * Return the index values for an element
+     * 
+     * @example
+     * - index definition is { id: &#x27;id&#x27;}
+     * - input obj is { id: 5, firstName: &#x27;Jhon&#x27;, &#x27;lastName&#x27;: &#x27;Doe&#x27;}
+     * return will be 5;
+     * 
+     * @example
+     * - index definition is { id: [&#x27;lastName&#x27;, &#x27;firstName&#x27;]}
+     * - input obj is { id: 5, firstName: &#x27;Jhon&#x27;, &#x27;lastName&#x27;: &#x27;Doe&#x27;}
+     * return will be [&#x27;Doe&#x27;, &#x27;Jhon&#x27; ];
+     * 
+     * @param keyDef values matching the index definition
+     */
+    public getIndexValue(obj: any): null | string | number | (string | number)[] {
+        if (!this.withIndex) {
+            return null;
+        }
+        const idDef &#x3D; this.index!.id;
+
+        if (idDef) {
+            if (asString(idDef)) {
+                return readPath&lt;string | number&gt;(obj, normalizePath(idDef))!;
+            } else {
+                if (idDef.length &#x3D;&#x3D;&#x3D; 1) {
+                    return readPath&lt;string | number&gt;(obj, normalizePath(idDef[0]!))!;
+                } else {
+                    return idDef.map&lt;string | number&gt;((s) &#x3D;&gt; readPath&lt;string | number&gt;(obj, normalizePath(s))!);
+                }
+            }
+        }
+        return null;
+    }
+
+    public getLabel(obj: T): string {
+        const isView &#x3D; isViewElement(obj);
+        if (this.index) {
+            if (this.index.sort) {
+                const sortValues &#x3D; this.getSortValue(obj);
+                var sortText &#x3D; Array.isArray(sortValues)
+                    ? sortValues.join(&#x27;, &#x27;)
+                    : &#x27;&#x27; + sortValues;
+                return &#x60;${this.title} (${sortText})&#x60;;
+            }
+
+            if (this.index.id) {
+                return &#x60;${this.title} ${this.getIndexPath(obj) ?? &#x27;n/a&#x27;}&#x60;;
+            }
+        }
+        const info &#x3D; isView?obj.$json(): JSON.stringify(obj, null, 2);
+        return &#x60;${this.title} (${info})&#x60;;
+    }
+
+    /**
+     * Return the revision value of the input instance
+     * @example 
+     * - index definition is { id: &#x27;id&#x27;, rev: &#x27;lastModificationDate&#x27;}
+     * - input obj is { id: 5, lastModificationDate: &#x27;2023-01-01T01:01:01&#x27;, ...}
+     * return will be &#x27;2023-01-01T01:01:01&#x27;;
+     * @param obj reference 
+     * @returns revison value, empty string if none, should be a string or a number.
+     */
+    public getRev(obj: any): null | string | number {
+        return this.index &amp;&amp; this.index.rev
+            ? readPath&lt;string | number&gt;(obj, normalizePath(this.index.rev)) ?? null
+            : null;
+    }
+
+    public getSortValue(obj: any): null | string | number | (string | number)[] {
+        if (!this.withIndex) {
+            return null;
+        }
+        const idDef &#x3D; this.index!.sort;
+
+        if (idDef) {
+            if (asString(idDef)) {
+                return readPath&lt;string | number&gt;(obj, normalizePath(idDef))!;
+            } else {
+                if (idDef.length &#x3D;&#x3D;&#x3D; 1) {
+                    return readPath&lt;string | number&gt;(obj, normalizePath(idDef[0]!))!;
+                } else {
+                    return idDef.map&lt;string | number&gt;((s) &#x3D;&gt; readPath&lt;string | number&gt;(obj, normalizePath(s))!);
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Is the input obj a new created intance or is it loaded from the persistance layer
+     * @param obj 
+     * @returns new created instance flag.
+     */
+    public isNew(obj: any): boolean {
+        const revDef &#x3D; this.index?.rev;
+        const idDef &#x3D; this.index?.id;
+        if (!isBlank(revDef)) {
+            return isBlank(this.getRev(obj));
+        } else if (!isBlank(idDef)) {
+            return isBlank(this.getId(obj));
+        } else {
+            if (!isBlank(obj)) {
+                for (const [propName, propInfo] of Object.entries(this.allProperties)) {
+                    if ((propInfo as Property).required &amp;&amp; isBlank(obj[propName])) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * This method visit an Object graph and set for each Element (Object or Array) {@Link an Element metadata |IDataInfo.html} through a Symbol property.
+     * Using a Symbol won&#x27;t alter its Json serialization
+     * The new DataInfo property provides several information about the json node type definiton:
+     * - The type instance that rule the data object
+     * - A reference to its parent if any
+     * - The path that identify the node in the json hierarchy
+     * @param target instance to prepare (required).
+     * @param parent parent instance if any (optional).
+     * @param path the path route of the current node in the hierarchy.
+     */
+    public prepare(obj: any, parent?: any, path: string &#x3D; PATH_ROOT) {
+        if (obj) {
+            const notPrepared &#x3D; MetadataHelper.isNotPrepared(obj);
+
+            const objInfo &#x3D; MetadataHelper.getTypeInfoSafe(obj, this);
+            if (parent &amp;&amp; (notPrepared || objInfo.detached)) {
+                const parentInfo &#x3D; MetadataHelper.getTypeInfo(parent)!;
+                if (path !&#x3D; PATH_ROOT) {
+                    if (parentInfo.isArray &amp;&amp; this.withIndex &amp;&amp; isDataAssigned(obj)) {
+                        path &#x3D; this.getIndexPath(obj);
+                        if( path &#x3D;&#x3D; &#x27;&#x27; ){
+                            path &#x3D; PATH_UNASSIGNED;
+                        }
+                    }
+                }
+                objInfo.setParent(path, parentInfo);
+            } else if (!parent &amp;&amp; (notPrepared || objInfo.detached)) {
+                objInfo.setPath(PATH_ROOT);
+            }
+            if (notPrepared) {
+                for (const [propName, propInfo] of Object.entries(this.allProperties)) {
+                    if ((propInfo as unknown as ElementTypeBehaviour).prepare) {
+                        (propInfo as unknown as ElementTypeBehaviour).prepare(
+                            obj,
+                            parent,
+                            propName
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Fluent index setting function
+     */
+    public setIndex(index: IndexDef): this {
+        this.index &#x3D; index;
+        return this;
+    }
+
+    /**
+     * Remove type metadata for the input object instance
+     * @param obj instance having been {@link prepare | prepare}
+     */
+    public unprepare(obj: any) {
+        if (obj &amp;&amp; typeof obj &#x3D;&#x3D;&#x3D; &#x27;object&#x27;) {
+            const objInfo &#x3D; MetadataHelper.getTypeInfo(obj);
+            if (objInfo) {
+                for (const [propName, propInfo] of Object.entries(this.allProperties)) {
+                    if ((propInfo as unknown as ElementTypeBehaviour).unprepare) {
+                        (propInfo as unknown as ElementTypeBehaviour).unprepare(obj[propName]);
+                    }
+                }
+
+                objInfo.release();
+                MetadataHelper.clearTypeInfo(obj);
+            }
+        }
+    }
+
+    /**
+     * Validate &#x27;subject&#x27; as &#x27;T&#x27; type definition
+     * @param subject input instace to validate
+     * @param scope {@Link core#enums#ValidationScopes | Validation scope},
+     * @param scopeRef (optional) extra parameter required by some validation scope 
+     * @returns undefined when ok other why a map of the property in error {@Link core#validations#ValidationState | Validation Map},
+     */
+    public validate(
+        subject: any,
+        scope: ValidationScopes &#x3D; ValidationScopes.State,
+        scopeRef?: any
+    ): ValidationState {
+        const validationContext &#x3D; isViewElement(subject)
+            ? (subject.$validation as ElementValidationState&lt;T&gt;)
+            : new ElementValidationState&lt;T&gt;();
+
+
+        if (!validationContext.initialized || scope !&#x3D;&#x3D; ValidationScopes.State) {
+            if (asObject(subject)) {
+                const typename &#x3D; readTypeName(subject);
+                const badtype &#x3D;
+                    typename !&#x3D;&#x3D; &#x27;object&#x27; &amp;&amp; typename !&#x3D;&#x3D; this.title
+                        ? ({_badtype: {typedef: this.title}} as JsonObj)
+                        : undefined;
+                validationContext.setItemErrors(&#x27;_&#x27;, badtype);
+
+                for (const [propName, propInfo] of Object.entries(this.allProperties)) {
+                    if (validationContext.initialized
+                        &amp;&amp; scope &#x3D;&#x3D;&#x3D; ValidationScopes.Property
+                        &amp;&amp; propName !&#x3D;&#x3D; scopeRef) {
+                        continue;
+                    }
+
+                    const propValue &#x3D; subject[propName];
+                    if (
+                        validationContext.matchesRequiredConstraint(
+                            propName as keyof T | &#x27;_&#x27;,
+                            (propInfo as Property).required,
+                            propValue
+                        )
+                    ) {
+
+                        if(!isBlank(propValue)){
+
+                            const isOptionalPristineChild &#x3D;
+                                !(propInfo as Property).required &amp;&amp;
+                                MetadataHelper.asView(propValue) &amp;&amp;
+                                !propValue.$isRoot() &amp;&amp;
+                                ((propValue.$isEditing &amp;&amp; propValue.$editor!.isPristine()) ||
+                                    !propValue.$isEditing);
+
+                            if (!isOptionalPristineChild) {
+                                (propInfo as Property).validate(
+                                    validationContext,
+                                    propValue,
+                                    scope,
+                                    propName
+                                );
+                            }
+                        }
+                    }
+                }
+
+                if (isObjAssigned(this.rules)) {
+                    for (const [ruleTarget, validationRule] of Object.entries(this.rules)) {
+                        if (isAssigned(validationRule) &amp;&amp; ruleTarget !&#x3D;&#x3D; &#x27;_&#x27;) {
+                            const prerequisits &#x3D; [ruleTarget, ...toArray(validationRule.prerequisits)];
+                            if (validationContext.matchPrerequisits(prerequisits)) {
+                                validationContext.setItemErrors(
+                                    ruleTarget,
+                                    validationRule!.rule(subject as T)
+                                );
+                            }
+                        }
+                    }
+                    if (this.rules._) {
+                        const prerequisits &#x3D; [...toArray(this.rules._.prerequisits)];
+                        if (validationContext.matchPrerequisits(prerequisits)) {
+                            validationContext.setItemErrors(
+                                &#x27;_&#x27;,
+                                this.rules._!.rule(subject as T)
+                            );
+                        }
+                    }
+                }
+
+            } else {
+                validationContext.setItemErrors(&#x27;_&#x27;, {_badtype: {typedef: this.title}});
+            }
+        }
+        validationContext.initialized &#x3D; true;
+        return validationContext;
+    }
+
+    /**
+     * Check the validity of an object instance on the current schema.
+     * @param subject instance to validate (required).
+     * @returns ValidationResult, map of errors by property name;
+     */
+    public validateAsync(
+        subject: any,
+        scope: ValidationScopes &#x3D; ValidationScopes.State,
+        scopeRef?: string | boolean | object
+    ): void {
+        const validationContext &#x3D; isViewElement(subject)
+            ? (subject.$validation as ElementValidationState&lt;T&gt;)
+            : new ElementValidationState&lt;T&gt;();
+
+        const withScope &#x3D; isStringAssigned(scopeRef);
+        const withAsyncRules &#x3D; isObjAssigned(this.asyncrules);
+        if (withAsyncRules) {
+            const keys &#x3D; Object.keys(this.asyncrules);
+
+            for (const asyncRuleName of keys) {
+                const asyncValidationRule &#x3D; (this.asyncrules as any)[asyncRuleName] as AsyncValidationRule&lt;T&gt;;
+
+                if (
+                    asyncRuleName &#x3D;&#x3D;&#x3D; &#x27;_&#x27; ||
+                    !withScope ||
+                    (withScope &amp;&amp; scopeRef &#x3D;&#x3D;&#x3D; asyncRuleName)
+                ) {
+                    validationContext.setItemErrors(asyncRuleName, ASYNCRULE_RUNNING_ERROR);
+                    if (MetadataHelper.asView(subject)) {
+                        corelateValidationWithParents(subject);
+                    }
+
+                    asyncValidationRule(subject as T)
+                        .then((asyncResult) &#x3D;&gt; {
+                            validationContext.setItemErrors(asyncRuleName, asyncResult);
+                            if (MetadataHelper.asView(subject)) {
+                                corelateValidationWithParents(subject);
+                                subject.$notify(ElementNotifications.validation);
+                            }
+                        })
+                        .catch((err) &#x3D;&gt; {
+                            validationContext.setItemErrors(asyncRuleName, {
+                                asyncrule: {running: false, error: err}
+                            } as JsonObj);
+                            if (MetadataHelper.asView(subject)) {
+                                corelateValidationWithParents(subject);
+                                subject.$notify(ElementNotifications.validation);
+                            }
+                        });
+                } else if (validationContext.errors[asyncRuleName] &#x3D;&#x3D;&#x3D; undefined) {
+                    validationContext.setItemErrors(asyncRuleName, ASYNCRULE_RUNNING_ERROR);
+                    if (MetadataHelper.asView(subject)) {
+                        corelateValidationWithParents(subject);
+                        subject.$notify(ElementNotifications.validation);
+                    }
+
+                    asyncValidationRule(subject as T)
+                        .then((asyncResult) &#x3D;&gt; {
+                            validationContext.setItemErrors(asyncRuleName, asyncResult);
+                            if (MetadataHelper.asView(subject)) {
+                                corelateValidationWithParents(subject);
+                                subject.$notify(ElementNotifications.validation);
+                            }
+                        })
+                        .catch((err) &#x3D;&gt; {
+                            validationContext.setItemErrors(asyncRuleName, {
+                                asyncrule: {running: false, error: err}
+                            } as JsonObj);
+                            if (MetadataHelper.asView(subject)) {
+                                corelateValidationWithParents(subject);
+                                subject.$notify(ElementNotifications.validation);
+                            }
+                        });
+                }
+            }
+        }
+    }
+
+    /**
+     * Merge source properties into propertiesInfo map.
+     * @param source : source object type.
+     * @param propertiesInfo : property definition collector.
+     */
+    private static _importPropertyDefs&lt;T&gt;(
+        source: OType&lt;any&gt;,
+        propertiesInfo: PropertiesInfo
+    ): void {
+        for (const propName in source.allProperties) {
+            if (propertiesInfo[propName] &#x3D;&#x3D;&#x3D; undefined) {
+                propertiesInfo[propName] &#x3D; source.allProperties[propName]!;
+            }
+        }
+    }
+
+    /**
+     * Create a PropertyInfo into a PropertiesInfo form one or few ObjectDef
+     * @param exts input ObjectDef
+     * @param propertiesInfo global PropertirsInfo context
+     * @param indexInfo extra indefInfo
+     */
+    private _buildObjectType&lt;T&gt;(
+        exts: ObjectDef[] | undefined,
+        propertiesInfo: PropertiesInfo,
+        indexInfo: IndexDef,
+        required: (keyof T)[]
+    ): void {
+        if (exts) {
+            exts.forEach((baseSch) &#x3D;&gt; {
+                if (baseSch instanceof Tobject) {
+                    Tobject._importPropertyDefs&lt;T&gt;(baseSch, propertiesInfo);
+                } else {
+                    this._buildObjectType&lt;T&gt;(baseSch.extends, propertiesInfo, indexInfo, required);
+
+                    this._buildPropertyType&lt;T&gt;(baseSch.properties, propertiesInfo, required);
+                }
+                this._buildObjectTypeIndex(indexInfo, baseSch.index);
+            });
+        }
+    }
+
+    /**
+    * Merge any inherited or new index definition or index property.
+    * @param index : Index Option.
+    * @param def : Index definition.
+    * @return : Index definition.
+    */
+    private _buildObjectTypeIndex(index: IndexDef, def?: IndexDef): void {
+        // TODO : Gerer le cas d&#x27;extrends
+        if (def) {
+            index.id &#x3D; asString(def.id)
+                ? [normalizePath(def.id)]
+                : def.id.map((s) &#x3D;&gt; normalizePath(s));
+            if (def.rev) {
+                index.rev &#x3D; normalizePath(def.rev);
+            }
+            if (def.sort) {
+                index.sort &#x3D; asString(def.sort) ? [def.sort] : def.sort;
+            }
+        }
+    }
+
+    /**
+     * Merge input properties definition into propertiesInfo map.
+     * @param propertiesDef : properties definition.
+     * @param propertiesInfo : property definition collector.
+     */
+    private _buildPropertyType&lt;T&gt;(
+        propertiesDef: PartialPropertiesDef&lt;T&gt;,
+        propertiesInfo: PropertiesInfo,
+        required: (keyof T)[]
+    ): void {
+        if (isAssigned(propertiesDef)) {
+            for (const propName in propertiesDef) {
+                // if (propertiesInfo[propName] &#x3D;&#x3D;&#x3D; undefined) {
+                const propDef &#x3D; propertiesDef[propName];
+                const propPair: [AnyDef, boolean] &#x3D; [
+                    propDef as AnyDef,
+                    required.includes(propName as keyof T)
+                ];
+                if (TobjectMapProperty.Matches(propPair[0])) {
+                    propertiesInfo[propName] &#x3D; new TobjectMapProperty(
+                        propName,
+                        TypeFactory.TYPEDEF(propPair[0] as AnyDef) as MType,
+                        propPair[1]
+                    );
+                } else if (TxobjectSimpleProperty.Matches(propPair[0])) {
+                    propertiesInfo[propName] &#x3D; new TxobjectSimpleProperty(
+                        propName,
+                        TypeFactory.XTYPEDEF(propPair[0] as XObjectDef) as XType,
+                        propPair[1]
+                    );
+                } else if (TobjectSimpleProperty.Matches(propPair[0])) {
+                    const simpleDef &#x3D;
+                        propPair[0].title &#x3D;&#x3D;&#x3D; this.title
+                            ? this
+                            : (TypeFactory.TYPEDEF(propPair[0]) as AnyDef &amp; BaseType);
+                    propertiesInfo[propName] &#x3D; new TobjectSimpleProperty(
+                        propName,
+                        simpleDef,
+                        propPair[1]
+                    );
+                } else if (TobjectArrayItemProperty.Matches(propPair[0])) {
+                    propertiesInfo[propName] &#x3D; new TobjectArrayItemProperty(
+                        propName,
+                        TypeFactory.TYPEDEF(propPair[0] as AnyDef) as AType,
+                        propPair[1]
+                    );
+                }
+                // }
+            }
+        }
+    }
+}
+
+ObjectTypeFactory.InitializeConstructor(Tobject);
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'class';
+            var COMPODOC_CURRENT_PAGE_URL = 'Tobject.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

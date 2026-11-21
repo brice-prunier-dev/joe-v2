@@ -1,0 +1,2747 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>joe-viewmodels documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/vagrant.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">joe-viewmodels documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content class">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Classes</li>
+  <li class="breadcrumb-item" >ViewModelManager</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/lib/viewmodel.manager.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>ViewModelManager is supposed to be a singleton instance that manage the ViewModels lifecycle</p>
+<p>The core lifecycle principle for a ViewModel is on a &#39;validity&#39; date that tell until when a ViewModel is valid.</p>
+<p>As soon a &#39;validity&#39; date become obsolete its ViewModels is turn inactive and can be release to be gabage collected.</p>
+<p>The lifecycle of a ViewModel relies on an { @Link type/RuntimeEntry |RuntimeEntry } that:</p>
+<ul>
+<li>enforce all the data that drives the</li>
+</ul>
+
+            </p>
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_ci" >_ci</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_currents" >_currents</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_vmEntries" >_vmEntries</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#doGC" >doGC</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#GC_PERIOD" >GC_PERIOD</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                <a href="#INSTANCE" >INSTANCE</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#VALIDITY_OFFSET" >VALIDITY_OFFSET</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_getCurrentOutlet" >_getCurrentOutlet</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_setCurrent" >_setCurrent</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#_startGC" >_startGC</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#clearCache" >clearCache</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#clearViewModels" >clearViewModels</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#createViewModelEntry" >createViewModelEntry</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#gc" >gc</a>
+                            </li>
+                            <li>
+                                <a href="#getCurrentDependentViewModel" >getCurrentDependentViewModel</a>
+                            </li>
+                            <li>
+                                <a href="#getCurrentViewModel" >getCurrentViewModel</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#getViewModel" >getViewModel</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#nextValidityDate" >nextValidityDate</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                <a href="#NULL_INSTANCE" >NULL_INSTANCE</a>
+                            </li>
+                            <li>
+                                <a href="#resolveChildDataContext" >resolveChildDataContext</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#resolveCurrentDataContext" >resolveCurrentDataContext</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#resolveDependentDataContext" >resolveDependentDataContext</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#resolveStaticDataContext" >resolveStaticDataContext</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Static</span>
+                                <a href="#runGC" >runGC</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#traceEntry" >traceEntry</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#updateLifecycleValidity" >updateLifecycleValidity</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(config?: <a href="../miscellaneous/typealiases.html#ViewModelManagerConfig" target="_self">ViewModelManagerConfig</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/lib/viewmodel.manager.ts:33</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>config</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../miscellaneous/typealiases.html#ViewModelManagerConfig" target="_self" >ViewModelManagerConfig</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Yes
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_ci"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_ci</b></span>
+                        <a href="#_ci"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/lib/viewmodel.manager.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_currents"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_currents</b></span>
+                        <a href="#_currents"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/lib/viewmodel.manager.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_vmEntries"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_vmEntries</b></span>
+                        <a href="#_vmEntries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/RuntimeEntry.html" target="_self" >RuntimeEntry[]</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="138" class="link-to-prism">src/lib/viewmodel.manager.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="doGC"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>doGC</b></span>
+                        <a href="#doGC"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="140" class="link-to-prism">src/lib/viewmodel.manager.ts:140</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="GC_PERIOD"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>GC_PERIOD</b></span>
+                        <a href="#GC_PERIOD"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>30000</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/lib/viewmodel.manager.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="INSTANCE"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                        <span ><b>INSTANCE</b></span>
+                        <a href="#INSTANCE"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../classes/ViewModelManager.html" target="_self" >ViewModelManager</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/lib/viewmodel.manager.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="VALIDITY_OFFSET"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>VALIDITY_OFFSET</b></span>
+                        <a href="#VALIDITY_OFFSET"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>60</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/lib/viewmodel.manager.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_getCurrentOutlet"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_getCurrentOutlet</b></span>
+                        <a href="#_getCurrentOutlet"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>_getCurrentOutlet(context: <a href="../interfaces/IRuntimeContext.html" target="_self">IRuntimeContext</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="113"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:113</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>context</td>
+                                            <td>
+                                                            <code><a href="../interfaces/IRuntimeContext.html" target="_self" >IRuntimeContext</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_setCurrent"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_setCurrent</b></span>
+                        <a href="#_setCurrent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>_setCurrent(context: <a href="../interfaces/IRuntimeContext.html" target="_self">IRuntimeContext | undefined</a>, outlet: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="119"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:119</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>context</td>
+                                            <td>
+                                                            <code><a href="../interfaces/IRuntimeContext.html" target="_self" >IRuntimeContext | undefined</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>outlet</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>DEFAULT_OUTLET</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_startGC"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>_startGC</b></span>
+                        <a href="#_startGC"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>_startGC()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="537"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:537</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearCache"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>clearCache</b></span>
+                        <a href="#clearCache"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearCache()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="146"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:146</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearViewModels"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>clearViewModels</b></span>
+                        <a href="#clearViewModels"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearViewModels(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, query?: JsonObj)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="154"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:154</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>&#x27;*&#x27;</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                        <code>JsonObj</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createViewModelEntry"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>createViewModelEntry</b></span>
+                        <a href="#createViewModelEntry"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createViewModelEntry(key: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, query: JsonObj)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="164"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:164</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                        <code>JsonObj</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>{}</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/RuntimeEntry.html" target="_self" >RuntimeEntry</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="gc"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>gc</b></span>
+                        <a href="#gc"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>gc()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="175"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:175</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentDependentViewModel"></a>
+                    <span class="name">
+                        <span ><b>getCurrentDependentViewModel</b></span>
+                        <a href="#getCurrentDependentViewModel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getCurrentDependentViewModel(vmtype: <a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self">ViemModelConstructor&lt;T&gt;</a>, query?: JsonObj, outlet: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="297"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:297</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vmtype</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self" >ViemModelConstructor&lt;T&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                        <code>JsonObj</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>outlet</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>DEFAULT_OUTLET</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>T</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentViewModel"></a>
+                    <span class="name">
+                        <span ><b>getCurrentViewModel</b></span>
+                        <a href="#getCurrentViewModel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getCurrentViewModel(outlet: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="291"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:291</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>outlet</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>DEFAULT_OUTLET</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/IRuntimeContext.html" target="_self" >IRuntimeContext</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getViewModel"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getViewModel</b></span>
+                        <a href="#getViewModel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getViewModel(key: <a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self">string | ViemModelConstructor&lt;any&gt;</a>, query: JsonObj, outlet: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="262"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:262</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retreive an active ViewModel from the list of active Entry</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>key</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self" >string | ViemModelConstructor&lt;any&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                        <code>JsonObj</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>outlet</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>NO_OUTLET</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>T | undefined</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="nextValidityDate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>nextValidityDate</b></span>
+                        <a href="#nextValidityDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>nextValidityDate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="79"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="NULL_INSTANCE"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                        <span ><b>NULL_INSTANCE</b></span>
+                        <a href="#NULL_INSTANCE"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>NULL_INSTANCE(vmtype: <a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self">ViemModelConstructor&lt;T&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:57</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vmtype</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self" >ViemModelConstructor&lt;T&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>T</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveChildDataContext"></a>
+                    <span class="name">
+                        <span ><b>resolveChildDataContext</b></span>
+                        <a href="#resolveChildDataContext"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>resolveChildDataContext(childElement: V, outlet: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, vmtype?: <a href="../classes/DetailViewModel.html" target="_self">ViemModelConstructor&lt;DetailViewModel&lt;T, V&gt;&gt;</a>, ...args: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="316"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:316</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>V</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>childElement</td>
+                                            <td>
+                                                        <code>V</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>outlet</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>DEFAULT_OUTLET</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>vmtype</td>
+                                            <td>
+                                                            <code><a href="../classes/DetailViewModel.html" target="_self" >ViemModelConstructor&lt;DetailViewModel&lt;T, V&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/DetailViewModel.html" target="_self" >DetailViewModel&lt;T, V&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveCurrentDataContext"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>resolveCurrentDataContext</b></span>
+                        <a href="#resolveCurrentDataContext"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveCurrentDataContext(vmtype: <a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self">ViemModelConstructor&lt;T&gt;</a>, query: JsonObj, outlet: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, ...args: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="360"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:360</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vmtype</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self" >ViemModelConstructor&lt;T&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                        <code>JsonObj</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>outlet</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>DEFAULT_OUTLET</code>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>T</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveDependentDataContext"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>resolveDependentDataContext</b></span>
+                        <a href="#resolveDependentDataContext"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveDependentDataContext(vmtype: <a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self">ViemModelConstructor&lt;T&gt;</a>, query: JsonObj, owner: <a href="../interfaces/IRuntimeContext.html" target="_self">IRuntimeContext</a>, ...args: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="397"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:397</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vmtype</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self" >ViemModelConstructor&lt;T&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                        <code>JsonObj</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>owner</td>
+                                            <td>
+                                                            <code><a href="../interfaces/IRuntimeContext.html" target="_self" >IRuntimeContext</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>T</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveStaticDataContext"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>resolveStaticDataContext</b></span>
+                        <a href="#resolveStaticDataContext"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveStaticDataContext(vmtype: <a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self">ViemModelConstructor&lt;T&gt;</a>, query: JsonObj, ...args: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="446"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:446</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>vmtype</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#ViemModelConstructor" target="_self" >ViemModelConstructor&lt;T&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                        <code>JsonObj</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>T</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="runGC"></a>
+                    <span class="name">
+                            <span class="modifier">Static</span>
+                        <span ><b>runGC</b></span>
+                        <a href="#runGC"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>runGC()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="traceEntry"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>traceEntry</b></span>
+                        <a href="#traceEntry"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>traceEntry(entry: <a href="../interfaces/RuntimeEntry.html" target="_self">RuntimeEntry</a>, now: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>, idx: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="482"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:482</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entry</td>
+                                            <td>
+                                                            <code><a href="../interfaces/RuntimeEntry.html" target="_self" >RuntimeEntry</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>now</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>idx</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateLifecycleValidity"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>updateLifecycleValidity</b></span>
+                        <a href="#updateLifecycleValidity"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateLifecycleValidity(entry: <a href="../interfaces/RuntimeEntry.html" target="_self">RuntimeEntry</a>, stack: <a href="../interfaces/RuntimeEntry.html" target="_self">RuntimeEntry[]</a>, newDate: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="86"
+                                    class="link-to-prism">src/lib/viewmodel.manager.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entry</td>
+                                            <td>
+                                                            <code><a href="../interfaces/RuntimeEntry.html" target="_self" >RuntimeEntry</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>stack</td>
+                                            <td>
+                                                            <code><a href="../interfaces/RuntimeEntry.html" target="_self" >RuntimeEntry[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>newDate</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+    JoeLogger,
+    sameObject,
+    JsonObj,
+    isBlank,
+    IViewElement,
+    Tobject
+} from &#x27;joe-fx&#x27;;
+
+import {ViemModelConstructor, RuntimeEntry, IRuntimeContext, DEFAULT_OUTLET, NO_OUTLET} from &#x27;./types&#x27;;
+
+
+import {nextValidityDate} from &#x27;./helpers&#x27;;
+import { DetailViewModel } from &#x27;./viewmodels&#x27;;
+import { queryById, queryDefault } from &#x27;./queries&#x27;;
+import { BaseModel } from &#x27;./viewmodels/base.model&#x27;;
+
+export type ViewModelManagerConfig &#x3D; {
+    gc_periog: number;
+}
+/**
+ * ViewModelManager is supposed to be a singleton instance that manage the ViewModels lifecycle 
+ * 
+ * The core lifecycle principle for a ViewModel is on a &#x27;validity&#x27; date that tell until when a ViewModel is valid.
+ * 
+ * As soon a &#x27;validity&#x27; date become obsolete its ViewModels is turn inactive and can be release to be gabage collected.
+ *  
+ * The lifecycle of a ViewModel relies on an { @Link type/RuntimeEntry |RuntimeEntry } that:
+ * 
+ * - enforce all the data that drives the  
+ * 
+ */
+export class ViewModelManager {
+    // #endregion Properties (8)
+
+    // #region Constructors (1)
+
+    constructor(config?: ViewModelManagerConfig) {
+        this._currents &#x3D; {};
+        this._vmEntries &#x3D; [];
+        this.doGC &#x3D; true;
+        if( config?.gc_periog) {
+            this.GC_PERIOD &#x3D; config.gc_periog;
+        }
+        // this.onCurrentViewModelChanged &#x3D; new Subject&lt;IRuntimeContext&gt;();
+    }
+    // #region Properties (8)
+
+    public readonly GC_PERIOD: number &#x3D; 30000;
+    public readonly VALIDITY_OFFSET: number &#x3D; 60;
+
+    // #endregion Constructors (1)
+
+    // #region Public Static Methods (2)
+
+    public static INSTANCE: ViewModelManager;
+    public static NULL_INSTANCE&lt;T extends IRuntimeContext&gt;( vmtype: ViemModelConstructor&lt;T&gt; ): T {
+        const key &#x3D; (vmtype as any).name;
+        const entry &#x3D;  ViewModelManager.INSTANCE.createViewModelEntry( key, queryDefault );
+        var vm &#x3D; new vmtype(entry);
+        (vm as unknown as BaseModel&lt;unknown&gt;).setRunningOp(&#x27;Loading...&#x27;);
+        return vm as T;
+    }
+
+    // #endregion Public Methods (16)
+
+    // #region Private Static Methods (1)
+
+
+    public static runGC() {
+        ViewModelManager.INSTANCE.gc();
+    }
+
+    // public readonly onCurrentViewModelChanged: Subject&lt;IRuntimeContext&gt;;
+
+    private _ci: any;
+    private _currents: {[name: string]: IRuntimeContext};
+
+    private nextValidityDate(): Date {
+        const newValidityDate &#x3D; new Date();
+        const secOffset &#x3D; newValidityDate.getSeconds() + this.VALIDITY_OFFSET;
+        newValidityDate.setSeconds(secOffset);
+        return newValidityDate
+    }
+
+    private updateLifecycleValidity(entry: RuntimeEntry, stack: RuntimeEntry[], newDate: Date ): void {
+        if (entry &amp;&amp; !stack.includes(entry)) {
+            stack.push(entry);
+            entry.validity &#x3D; newDate;
+            if (!!entry.dependencies) {
+                for (const dep of entry.dependencies) {
+                    const newEntry &#x3D; stack.find(
+                            (e) &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; dep.key &amp;&amp; sameObject(e.query, dep.query)
+                        )
+                    if (newEntry &#x3D;&#x3D;&#x3D; undefined) {
+                        this.updateLifecycleValidity( dep, stack,  newDate);
+                    }
+                }
+                // entry.dependencies.forEach((dep) &#x3D;&gt; {
+                //     const newEntry &#x3D; stack.find(
+                //             (e) &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; dep.key &amp;&amp; sameObject(e.query, dep.query)
+                //         )
+                //     if (newEntry &#x3D;&#x3D;&#x3D; undefined) {
+                //         stack.push(dep);
+                //         this.updateLifecycleValidity( dep, stack,  newDate);
+                //     }
+                   
+                //}, this);
+            }
+        }
+    }
+
+    private _getCurrentOutlet(context: IRuntimeContext): string {
+        var entry &#x3D; Object.entries(this._currents).find(e &#x3D;&gt; e[1] &#x3D;&#x3D;&#x3D; context);
+        return entry !&#x3D;&#x3D; undefined ? entry[0] : NO_OUTLET;
+    }
+
+
+    private _setCurrent(context: IRuntimeContext | undefined, outlet: string &#x3D; DEFAULT_OUTLET) {
+        const previousCurrent &#x3D; this._currents[outlet];
+        if (previousCurrent !&#x3D;&#x3D; context) {
+            if (previousCurrent !&#x3D;&#x3D; undefined) {
+                previousCurrent.entry.current &#x3D; false;
+            }
+            if (context !&#x3D;&#x3D; undefined) {
+                this._currents[outlet] &#x3D; context;
+                context.entry.current &#x3D; true;
+                context.entry.parentContext &#x3D; undefined;
+
+            } else if (previousCurrent !&#x3D;&#x3D; undefined) {
+                delete this._currents[outlet];
+            }
+            // this.onCurrentViewModelChanged.next(context!);
+        }
+
+    }
+    // private _deprecatedCache: IDataInfo[];
+    private _vmEntries: RuntimeEntry[];
+
+    public doGC: boolean;
+
+    // #endregion Public Static Methods (2)
+
+    // #region Public Methods (16)
+
+    public clearCache() {
+        const cache &#x3D; this._vmEntries;
+        if (cache.length &gt; 0) {
+            cache.forEach((vm) &#x3D;&gt; vm.instance!.terminate());
+            this.gc();
+        }
+    }
+
+    public clearViewModels(key: string &#x3D; &#x27;*&#x27;, query?: JsonObj) {
+        const vmEntry &#x3D; isBlank(query)
+            ? this._vmEntries.find((e) &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; key || key &#x3D;&#x3D;&#x3D; &#x27;*&#x27;)
+            : this._vmEntries.find((e) &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; key &amp;&amp; sameObject(e.query, query));
+        if (vmEntry) {
+            vmEntry.instance!.terminate();
+            this.gc();
+        }
+    }
+
+    public createViewModelEntry(key: string, query: JsonObj &#x3D; {}): RuntimeEntry {
+        return {
+            key,
+            query: query,
+            instance: null,
+            validity: nextValidityDate(),
+            current: false,
+            active: false,
+        };
+    }
+
+    public gc() {
+        const now &#x3D; new Date();
+        const vmEntries &#x3D; this._vmEntries;
+        const logger &#x3D; JoeLogger;
+        logger.group(&#x27;GC&#x27;);
+        try {
+            if (vmEntries &amp;&amp; vmEntries.length) {
+                logger.log(&#x27;&#x27; + vmEntries.length + &#x27;# RuntimeContext to check&#x27;);
+                if (!JoeLogger.isProd) {
+                    vmEntries.forEach((val, idx, arr) &#x3D;&gt; {
+                        this.traceEntry(val, now, idx);
+                    }, this);
+                    logger.separator();
+                }
+                const validEntries: RuntimeEntry[] &#x3D; [];
+                const validityStack: RuntimeEntry[] &#x3D; [];
+                const newValidity &#x3D; this.nextValidityDate();
+                
+                for (const e of vmEntries) {
+                    if(!isBlank(e) 
+                        &amp;&amp; !isBlank(e.instance) 
+                        &amp;&amp; (e.static || (e.active &amp;&amp; e.current))) {
+                            this.updateLifecycleValidity( e, validityStack,  newValidity);
+                    }
+                   
+                }
+                for (const e of vmEntries) {
+                    if(!isBlank(e) 
+                        &amp;&amp; !isBlank(e.instance) 
+                        &amp;&amp; !e.static 
+                        &amp;&amp; !e.current 
+                        &amp;&amp; e.active 
+                        &amp;&amp; !validityStack.includes(e)
+                        &amp;&amp; (e.instance!.running  || e.instance!.editingS()) ) {
+                            this.updateLifecycleValidity( e, validityStack,  newValidity);
+                    }
+                   
+                }
+                
+                if (!JoeLogger.isProd) {
+                    logger.separator();
+                    vmEntries.forEach((val, idx, arr) &#x3D;&gt; {
+                        this.traceEntry(val, now, idx);
+                    }, this);
+                    logger.separator();
+                }    
+                vmEntries.forEach((entry, index, list) &#x3D;&gt; {
+                    if (isBlank(entry)) {
+                        logger.header(&#x27;RuntimeEntry undefined &#x27;);
+                    } else if (isBlank(entry.instance)) {
+                        logger.header(&#x27;RuntimeEntry instance undefined &#x27;);
+                    } else {
+                        if (
+                            entry.active &amp;&amp;
+                            (entry.current || entry.static || now &lt; entry.validity)
+                        ) {
+                            validEntries.push(entry);
+                        } else {
+                            logger.group(&#x27;RELEASING : &#x27; + entry.instance!.contextname);
+                            JoeLogger.info(&#x27;type: &#x27; + entry.key);
+                            JoeLogger.info(&#x27;query: &#x27; + JSON.stringify(entry.query));
+                            try {
+                                entry.instance!.release();
+                            } catch (ex) {
+                                logger.error(ex as Error);
+                            }
+                            logger.endgroup();
+                        }
+                    }
+                });
+                this._vmEntries &#x3D; validEntries;
+
+
+            }
+        } catch (ex) {
+            logger.error(ex as Error);
+        }
+        logger.endgroup();
+    }
+
+    /**
+     * Retreive an active ViewModel from the list of active Entry
+     * @param key 
+     * @param query 
+     * @param outlet 
+     * @returns 
+     */
+    public getViewModel&lt;T extends IRuntimeContext&gt;(key: string | ViemModelConstructor&lt;any&gt;, query: JsonObj, outlet: string &#x3D; NO_OUTLET): T | undefined {
+        let vmEntry: RuntimeEntry | undefined &#x3D; undefined;
+
+        if (typeof(key) &#x3D;&#x3D;&#x3D; &#x27;string&#x27;) {
+            vmEntry &#x3D; (outlet &#x3D;&#x3D;&#x3D; NO_OUTLET)
+                ? this._vmEntries.find(
+                    (e) &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; key &amp;&amp; sameObject(e.query, query)
+                )
+                : this._vmEntries.find(
+                    (e) &#x3D;&gt; e.outlet &#x3D;&#x3D;&#x3D; outlet &amp;&amp; e.key &#x3D;&#x3D;&#x3D; key &amp;&amp; sameObject(e.query, query)
+                ) ?? this._vmEntries.find(
+                    (e) &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; key &amp;&amp; sameObject(e.query, query)
+                );
+        } else {
+            vmEntry &#x3D; (outlet &#x3D;&#x3D;&#x3D; NO_OUTLET)
+                ? this._vmEntries.find(
+                    (e) &#x3D;&gt; e.instance instanceof (key as any) &amp;&amp; sameObject(e.query, query)
+                )
+                : this._vmEntries.find(
+                    (e) &#x3D;&gt; e.outlet &#x3D;&#x3D;&#x3D; outlet &amp;&amp; e.instance instanceof (key as any) &amp;&amp; sameObject(e.query, query)
+                ) ?? this._vmEntries.find(
+                    (e) &#x3D;&gt; e.instance instanceof (key as any) &amp;&amp; sameObject(e.query, query)
+                );
+        }
+
+        return vmEntry ? (vmEntry.instance as T) : undefined;
+
+    }
+
+    getCurrentViewModel(outlet: string &#x3D; DEFAULT_OUTLET): IRuntimeContext {
+        return this._currents[outlet]!;
+    }
+
+
+
+    getCurrentDependentViewModel&lt;T extends IRuntimeContext&gt;( vmtype: ViemModelConstructor&lt;T&gt;, query?: JsonObj, outlet: string &#x3D; DEFAULT_OUTLET
+    ): T {
+        const currentOutletVm &#x3D; this._currents[outlet]!;
+        const vmKey &#x3D; vmtype.name;
+        const matchingDependenciesByType &#x3D; currentOutletVm.entry.dependencies!.filter(e &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; vmKey );
+        if (matchingDependenciesByType.length &#x3D;&#x3D;&#x3D; 1) {
+            const matchingDependencyByType &#x3D; matchingDependenciesByType[0]!;
+            if (query &#x3D;&#x3D;&#x3D; undefined || sameObject(matchingDependencyByType.query, query)) {
+                return matchingDependencyByType.instance! as T;
+            }
+        } else if (query) {
+            const matchingDependency &#x3D; matchingDependenciesByType.find(e &#x3D;&gt; sameObject(e.query, query));
+            if (matchingDependency) {
+                return matchingDependency.instance! as T;
+            }
+        }
+        throw new Error(&#x60;No dependenant viewmodel on ${currentOutletVm.contextname} matches ${vmKey} with query ${JSON.stringify(query)}!&#x60;);
+    }
+
+    resolveChildDataContext&lt;T, V extends IViewElement &amp; T&gt;( 
+        childElement:V, 
+        outlet: string &#x3D; DEFAULT_OUTLET,
+        vmtype?: ViemModelConstructor&lt;DetailViewModel&lt;T, V&gt;&gt;,
+        ...args: any[] 
+
+    ): DetailViewModel&lt;T, V&gt;  {
+        vmtype ??&#x3D; DetailViewModel.prototype.constructor as unknown as ViemModelConstructor&lt;DetailViewModel&lt;T, V&gt;&gt;;
+        const currentOutletVm &#x3D; this._currents[outlet]!;
+        const src &#x3D; childElement.$src;
+        const query &#x3D;queryById(src.path );
+        const key &#x3D; childElement.$src.type.title;
+        const entry &#x3D; currentOutletVm.entry.dependencies!
+            .find (e &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; key &amp;&amp; sameObject(e.query, query));
+
+        if (entry &#x3D;&#x3D;&#x3D; undefined) {
+            const parentContextEntry &#x3D; currentOutletVm.entry;
+            const parentContextEntryDependencies &#x3D; parentContextEntry.dependencies ?? (parentContextEntry.dependencies &#x3D; []);
+            var newentry &#x3D; this.createViewModelEntry(key, query);
+            newentry.parentContext &#x3D; parentContextEntry;
+            if (!parentContextEntryDependencies.includes(newentry)) {
+                parentContextEntryDependencies.push(newentry);
+            }
+            const otype &#x3D; src.type as unknown as Tobject;
+            const vm &#x3D; vmtype
+                ? new vmtype(newentry, ...args)
+                : new DetailViewModel&lt;T,V&gt;(newentry, otype, ...args);
+
+            vm.setModel(childElement);
+            JoeLogger.log(
+                &#x60;Resolved Dependent ViewModel: ${key} and ${JSON.stringify(query)} with new instance&#x60;
+            );
+            this._vmEntries.push(newentry);
+            return vm;
+        } else {
+            const vm &#x3D; entry.instance! as DetailViewModel&lt;T, V&gt;;
+            JoeLogger.log(
+                &#x60;Resolved Current ViewModel ${vm?.contextname} and ${JSON.stringify(query)} from cache&#x60;
+            );
+            return vm;
+        }
+    }
+
+
+    public resolveCurrentDataContext&lt;T extends IRuntimeContext&gt;(
+        vmtype: ViemModelConstructor&lt;T&gt;,
+        query: JsonObj,
+        outlet: string &#x3D; DEFAULT_OUTLET,
+        ...args: any[] 
+    ): T {
+        const key &#x3D; (vmtype as any).name;
+        let vm &#x3D; this.getViewModel&lt;T&gt;(vmtype, query, outlet);
+        if (vm !&#x3D;&#x3D; undefined) {
+            if (!(vm.entry as RuntimeEntry).active) {
+                vm &#x3D; undefined;
+                this.gc();
+            } else {
+                JoeLogger.log(
+                    &#x60;Resolved Current ViewModel ${vm?.contextname} and ${JSON.stringify(query)} from cache&#x60;
+                );
+                vm.clearError();
+            }
+        }
+        if (vm &#x3D;&#x3D;&#x3D; undefined) {
+            const newentry &#x3D; this.createViewModelEntry(key, query);
+            vm &#x3D; new vmtype(newentry, ...args);
+            JoeLogger.log(
+                &#x60;Resolved Current ViewModel ${vm?.contextname} and ${JSON.stringify(query)} with new instance&#x60;
+            );
+            const shouldStartGC &#x3D; this._vmEntries.length &#x3D;&#x3D;&#x3D; 0;
+            this._vmEntries.push(newentry);
+
+            if (shouldStartGC) {
+                this._startGC();
+            }
+        }
+        this._setCurrent(vm!, outlet);
+        return vm!;
+    }
+
+    
+    public resolveDependentDataContext&lt;T extends IRuntimeContext&gt;(
+        vmtype: ViemModelConstructor&lt;T&gt;,
+        query: JsonObj,
+        owner: IRuntimeContext,
+        ...args: any[] 
+    ): T {
+        const key &#x3D; (vmtype as any).name;
+        const parentContextEntry &#x3D; owner.entry;
+        const parentContextEntryDependencies &#x3D; parentContextEntry.dependencies ?? (parentContextEntry.dependencies &#x3D; []);
+       
+        let vm &#x3D; this.getViewModel&lt;T&gt;(vmtype, query);
+        if (vm !&#x3D;&#x3D; undefined) {
+            if (!(vm.entry as RuntimeEntry).active) {
+                vm &#x3D; undefined;
+                this.gc();
+            } else {
+                JoeLogger.log(
+                    &#x60;Resolved Dependent ViewModel: ${key} and ${JSON.stringify(query)} from cache&#x60;
+                );
+                vm.clearError();
+                
+                vm.entry.parentContext &#x3D; parentContextEntry;
+                if (!parentContextEntryDependencies.includes(vm.entry)) {
+                    parentContextEntryDependencies.push(vm.entry);
+                }
+            
+            }
+        }
+        if (vm &#x3D;&#x3D;&#x3D; undefined) {
+            const newentry &#x3D; this.createViewModelEntry(key, query); 
+                
+            newentry.parentContext &#x3D; parentContextEntry;
+            if (!parentContextEntryDependencies.includes(newentry)) {
+                parentContextEntryDependencies.push(newentry);
+            }
+            
+            vm &#x3D; new vmtype(newentry, ...args);
+            
+            JoeLogger.log(
+                &#x60;Resolved Dependent ViewModel: ${key} and ${JSON.stringify(query)} with new instance&#x60;
+            );
+
+            this._vmEntries.push(newentry);
+
+        }
+
+        return vm!;
+    }
+
+    public resolveStaticDataContext&lt;T extends IRuntimeContext&gt;(
+        vmtype: ViemModelConstructor&lt;T&gt;,
+        query: JsonObj,
+        ...args: any[] 
+    ): T {
+        const key &#x3D; (vmtype as any).name;
+        let vm &#x3D; this.getViewModel&lt;T&gt;(vmtype, query);
+        if (vm !&#x3D;&#x3D; undefined) {
+            JoeLogger.log(
+                &#x60;Resolved Static ViewModel: ${key} and ${JSON.stringify(query)} from cache&#x60;
+            );
+            vm!.clearError();
+        }
+        if (vm &#x3D;&#x3D;&#x3D; undefined) {
+            const newentry &#x3D; this.createViewModelEntry(key, query);
+            vm &#x3D; new vmtype(newentry, ...args);
+            JoeLogger.log(
+                &#x60;Resolved Static ViewModel: ${key} and ${JSON.stringify(query)} with new instance&#x60;
+            );
+            const shouldStartGC &#x3D; this._vmEntries.length &#x3D;&#x3D;&#x3D; 0;
+            this._vmEntries.push(newentry, ...args);
+
+            if (shouldStartGC) {
+                this._startGC();
+            }
+        }
+        const entry &#x3D; vm!.entry as RuntimeEntry;
+        if (!entry.static) {
+            entry.static &#x3D; true;
+        }
+
+        return vm!;
+    }
+
+    
+    
+    public traceEntry(entry: RuntimeEntry, now: Date, idx: number): void {
+        if (entry.instance) {
+            JoeLogger.group(&#x60;${entry.instance.contextname}: ${JSON.stringify(entry.query)})&#x60;);
+        } else {
+            JoeLogger.group(&#x60;Released entry: ${entry.key} - ${JSON.stringify(entry.query)}&#x60;);
+        }
+
+        if (entry.static) {
+            JoeLogger.info(&#x27;static&#x27;);
+        } else if (entry.current) {
+            JoeLogger.info(&#x27;current on &#x27; + this._getCurrentOutlet(entry.instance as IRuntimeContext));
+
+        } else if (entry.parentContext &amp;&amp; entry.parentContext.instance ) {
+            JoeLogger.info(&#x60;child of ${entry.parentContext.instance.contextname} (${JSON.stringify(entry.parentContext.query)})&#x60; );
+        }
+        if (!entry.static &amp;&amp; entry.active) {
+            let validity &#x3D; &#x27;past out&#x27;;
+            if (now &lt; entry.validity) {
+                validity &#x3D;
+                    &#x27;valid for &#x27; +
+                    Math.ceil(Math.abs(now.getTime() - entry.validity.getTime()) / 1000) +
+                    &#x27; sec&#x27;;
+            }
+            JoeLogger.info(validity);
+        }
+        if (!entry.active) {
+            JoeLogger.info(&#x27;deprecated&#x27;);
+        }
+
+        JoeLogger.endgroup();
+    }
+
+    // private _initEntryViewModel(vm: IRuntimeContext): void {
+    //     for (const vmEntry of this._vmEntries) {
+    //         vmEntry.current &#x3D; vmEntry.instance &#x3D;&#x3D;&#x3D; vm;
+    //         if (vmEntry.current) {
+    //             vmEntry.active &#x3D; true;
+    //             vmEntry.parentContext &#x3D; undefined;
+    //             // if (isArrayAssigned(vmEntry.dependencies)) {
+    //             //     vmEntry.dependencies!.forEach((rc) &#x3D;&gt; this._setCurrentParentContext(rc, vm));
+    //             // }
+    //         }
+    //     }
+    //     this.onCurrentViewModelChanged.next(vm);
+    // }
+
+    // private _setCurrentParentContext(childVm: IRuntimeContext, parentVm: IRuntimeContext): void {
+    //     (childVm.entry as RuntimeEntry).parentContext &#x3D; parentVm;
+    //     if (isArrayAssigned((childVm.entry as RuntimeEntry).dependencies)) {
+    //         (childVm.entry as RuntimeEntry).dependencies!.forEach((rc) &#x3D;&gt;
+    //             this._setCurrentParentContext(rc, childVm)
+    //         );
+    //     }
+    // }
+
+    private _startGC(): void {
+        if (this._ci &#x3D;&#x3D;&#x3D; undefined &amp;&amp; this.doGC) {
+            this.doGC &#x3D; false;
+            JoeLogger.log(
+                &#x60;ViewModelManager._starting GC with period: ${this.GC_PERIOD}&#x60;
+            );
+            this._ci &#x3D; setInterval(this.gc.bind(this), this.GC_PERIOD);
+            JoeLogger.log(&#x60;ViewModelManager._started GC with _ci: ${this._ci}&#x60;);
+        }
+    }
+}
+
+export function initViewModelManager(config?: ViewModelManagerConfig): void {
+    if (ViewModelManager.INSTANCE &#x3D;&#x3D;&#x3D; undefined) {
+        ViewModelManager.INSTANCE &#x3D; new ViewModelManager(config);
+        
+    }
+}
+
+initViewModelManager();
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'class';
+            var COMPODOC_CURRENT_PAGE_URL = 'ViewModelManager.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

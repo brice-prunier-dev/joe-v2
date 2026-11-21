@@ -1,0 +1,766 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>joe-fx documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/vagrant.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">joe-fx documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content class">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Classes</li>
+  <li class="breadcrumb-item" >RuntimeMessage</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/lib/core/messages.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Normalize JOE message having attributes to qualify the origin of the message.</p>
+<ul>
+<li>path: JOE pointer on the Element,</li>
+<li>qualifier: Either a tuple composed of an instance Path and the error|property identifier or an empty array,</li>
+<li>type: ElementMessageType,</li>
+</ul>
+
+            </p>
+
+
+            <p class="comment">
+                <h3>Implements</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../interfaces/IElementMessage.html" target="_self" >IElementMessage</a></code>
+            </p>
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#msg" >msg</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#path" >path</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#qualier" >qualier</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#type" >type</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(msg: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, path: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, qualier: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, type: <a href="../miscellaneous/enumerations.html#ElementMessageType" target="_self">ElementMessageType</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="148" class="link-to-prism">src/lib/core/messages.ts:148</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>msg</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>path</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>qualier</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>type</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../miscellaneous/enumerations.html#ElementMessageType" target="_self" >ElementMessageType</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="msg"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>msg</b></span>
+                        <a href="#msg"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="151" class="link-to-prism">src/lib/core/messages.ts:151</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="path"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>path</b></span>
+                        <a href="#path"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="152" class="link-to-prism">src/lib/core/messages.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="qualier"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>qualier</b></span>
+                        <a href="#qualier"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="153" class="link-to-prism">src/lib/core/messages.ts:153</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="type"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>type</b></span>
+                        <a href="#type"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/enumerations.html#ElementMessageType" target="_self" >ElementMessageType</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="154" class="link-to-prism">src/lib/core/messages.ts:154</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {asFunction, asString, isFunction, isJsObject, isString, removeFrom} from &#x27;./types-helper&#x27;;
+import {IElementMessage, IRuntimeSummary, IViewElement, StringMap, JsonObj} from &#x27;./types&#x27;;
+import {ElementMessageType} from &#x27;./enums&#x27;;
+import {isArrayAssigned, isBlank, isObjAssigned} from &#x27;./types-tester&#x27;;
+
+
+
+
+
+const translationRepository: {[x: string]: any} &#x3D; {};
+
+export type TranslatorFn &#x3D; (args: StringMap) &#x3D;&gt; string;
+
+/**
+ * Static class that publish static functions to manage type model errors. 
+ */
+export class RuntimeError {
+    /**
+     * Error &#x60;translator&#x60; registration.
+     * @param errorReference Error identifier.
+     * @param translator Function that turn an errorReference and its arguments into a human readable message.
+     */
+    public static register(errorReference: string, translator: TranslatorFn) {
+        translationRepository[errorReference] &#x3D; translator;
+    }
+
+    /**
+     * turn an error reference and its arguments into a human readable message.
+     * @param errorReference Error identifier.
+     * @param args Runtime arguments of the error.
+     * @returns Human readable message that describe the error.
+     */
+    public static errorText(errorReference: string, args: StringMap): string {
+    
+        const translator &#x3D; translationRepository[errorReference];
+        let msg &#x3D; &#x27;&#x27;;
+        if (asFunction(translator)) {
+            msg &#x3D; translator(args);
+        } else {
+            const argTxt &#x3D; JSON.stringify(args, null, 2);
+            msg &#x3D; &#x60;Missing register message: ${errorReference} with ${argTxt}&#x60;;
+        }
+        return msg;
+    }
+
+    /**
+     * turn a map of error rferences with their arguments into a human readable message.
+     * @param args Runtime arguments of the error.
+     * @returns Human readable message that describe the error.
+     */
+    public static asText(args: StringMap): string | null {
+    
+        let msg: string | null &#x3D; null
+        if (isObjAssigned(args)) {
+            const keys &#x3D; Object.keys(args);
+            let sep &#x3D; &#x27;&#x27;;
+            msg &#x3D; &#x27;&#x27;;
+            if (isArrayAssigned(keys)) {
+                keys.forEach((errortype) &#x3D;&gt; {
+                    msg +&#x3D; sep + RuntimeError.errorText(errortype, args[errortype]);
+                    sep &#x3D; &#x27;, &#x27;;
+                });
+            }
+        }
+        return msg;
+    }
+
+    /**
+     * Generic method to turn an error payload into a message.
+     * @param payload Error definition.
+     * @returns Human readable message that describe the error.
+     */
+    public static asString(payload: unknown): string | null {
+        if (!payload) {
+            return null;
+        }
+
+        if (asString(payload)) {
+            return payload.substring(0, 100);
+
+        } else if (isJsObject(payload)) {
+            const error &#x3D; payload[&#x27;error&#x27;];
+            if (error) {
+                return RuntimeError.asString(error);
+            }
+            const message &#x3D; payload[&#x27;message&#x27;];
+            if (message) {
+                return RuntimeError.asString(message!);
+            }
+            const data &#x3D; payload[&#x27;data&#x27;];
+            if (data) {
+                return RuntimeError.asString(data!);
+            }
+        }
+        if (isFunction(payload)) {
+            return RuntimeError.asString(payload());
+        }
+        return JSON.stringify(payload).substring(0, 100);
+    }
+    /**
+     * Generic method to turn an error payload into a Error instance.
+     * @param payload Error definition.
+     * @returns Javascript Error instance.
+     */
+    public static asError(payload: any): Error | undefined {
+        if (isBlank(payload)) {
+            return undefined;
+        }
+        if (payload instanceof Error) {
+            return payload as Error;
+        }
+        if (isString(payload)) {
+            return new Error(payload);
+        }
+        var errorMessage &#x3D; &#x27;Unknown Error&#x27;;
+        if (!!payload) {
+            if (payload.error) {
+                if (asString(payload.error)) {
+                    errorMessage &#x3D; payload.error;
+                } if (asString(payload.error.detail)) {
+                    errorMessage &#x3D; payload.error.detail;
+                } else {
+                    return RuntimeError.asError(payload.error);
+                }
+
+            } else if (payload.data) {
+                if (asString(payload.data)) {
+                    errorMessage &#x3D; payload.data;
+                } else {
+                    return RuntimeError.asError(payload.data);
+                }
+
+            } else if (payload.message) {
+                errorMessage &#x3D; payload.message;
+            }
+        }
+        return new Error(errorMessage);
+    }
+}
+
+/**
+ * Normalize JOE message having attributes to qualify the origin of the message.
+ * 
+ * - path: JOE pointer on the Element,
+ * - qualifier: Either a tuple composed of an instance Path and the error|property identifier or an empty array,
+ * - type: ElementMessageType,
+ */
+export class RuntimeMessage implements IElementMessage {
+
+    constructor(
+        public readonly msg: string,
+        public readonly path: string,
+        public readonly qualier: string,
+        public readonly type: ElementMessageType &#x3D; ElementMessageType.Error
+    ) { }
+
+
+
+}
+/**
+ * Messages containers
+ * 
+ * @example
+ * Usefull to list all the errors of an instance
+ */
+export class RuntimeSummary implements IRuntimeSummary {
+    private _hasError &#x3D; false;
+    private _messages: IElementMessage[];
+
+    constructor() {
+        this._messages &#x3D; [];
+    }
+
+    /**
+     * Inner messages collection publication.
+     * 
+     * @remark
+     * pattern to keep the messages collection private and immutable.
+     */
+    public get messages(): IElementMessage[] {
+        return this._messages;
+    }
+
+    /**
+     * No error message in the private _message collection. 
+     */
+    public get isValid(): boolean {
+        return !this._hasError;
+    }
+
+    /**
+     * Is there a message in the private _message collection. 
+     */
+    public get hasMessages(): boolean {
+        return this._messages.length &gt; 0;
+    }
+
+    /**
+     * Clear the private _message collection.
+     * @returns 
+     */
+    public clear(): IRuntimeSummary {
+        this._messages &#x3D; [];
+        this._hasError &#x3D; false;
+        return this;
+    }
+
+
+    public push(msg: RuntimeMessage): RuntimeSummary {
+        this._messages.push(msg);
+        this._hasError &#x3D; this._hasError || msg.type &#x3D;&#x3D;&#x3D; ElementMessageType.Error;
+        return this;
+    }
+
+    public fill(view: IViewElement): RuntimeSummary {
+        var errors &#x3D; view.$validation.errors;
+        view.$src.type.fillValidationSummary(errors, this, view.$src.docPath);
+        return this;
+    }
+
+    public fillErrors(errors: JsonObj): RuntimeSummary {
+        for (const errorIndex in errors) {
+            const arrayErrors &#x3D; errors[errorIndex] as JsonObj ;
+            for (const arrayErrorTypology in arrayErrors) {
+                const errorArgs &#x3D; arrayErrors[arrayErrorTypology] as StringMap;
+                const msg &#x3D; RuntimeError.errorText(arrayErrorTypology, errorArgs);
+
+                this.push(
+                    new RuntimeMessage(
+                        msg,
+                        errorIndex, 
+                        arrayErrorTypology,
+                        ElementMessageType.Error
+                    )
+                );
+                }
+                
+            } 
+        return this;
+    }
+
+
+
+}
+
+
+
+RuntimeError.register(&#x27;_required&#x27;, () &#x3D;&gt; {
+    return &#x60;Required!&#x60;;
+});
+
+RuntimeError.register(&#x27;_badtype&#x27;, (args) &#x3D;&gt; {
+    const typedef &#x3D; args[&#x27;typedef&#x27;];
+    const subtypedef &#x3D; args[&#x27;subtypedef&#x27;];
+    return subtypedef &#x3D;&#x3D;&#x3D; undefined
+        ? &#x60;Should be a ${typedef} !&#x60;
+        : &#x60;Should be a ${typedef} ${subtypedef}!&#x60;;
+});
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'class';
+            var COMPODOC_CURRENT_PAGE_URL = 'RuntimeMessage.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
