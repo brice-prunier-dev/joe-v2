@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/nextjs"
+    },
+    {
+      "path": "./libs/joe/core"
+    },
+    {
+      "path": "./libs/joe/library"
+    },
+    {
+      "path": "./libs/shared-models"
+    },
+    {
+      "path": "./libs/joe/viewmodels"
+    },
+    {
+      "path": "./apps/angular"
+    }
+  ],
+  "compilerOptions": {}
+}

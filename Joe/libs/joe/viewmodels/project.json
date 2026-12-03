@@ -1,0 +1,10 @@
+{
+  "name": "@joe/viewmodels",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/joe/viewmodels/src",
+  "prefix": "lib",
+  "tags": [],
+  "projectType": "library",
+  "// targets": "to see all targets run: nx show project viewmodels --web",
+  "targets": {}
+}

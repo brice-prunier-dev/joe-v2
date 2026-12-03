@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "importHelpers": true,
+    "isolatedModules": true,
+    "lib": ["es2022"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "noEmitOnError": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "es2022",
+    "customConditions": ["@joe/source"],
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "paths": {
+      "@joe/core": ["./libs/joe/core/src/index.ts"],
+      "@joe/types-library": ["./libs/joe/library/src/index.ts"],
+      "@joe/viewmodels": ["./libs/joe/viewmodels/src/index.ts"],
+      "@joe/shared-models": ["./libs/shared-models/src/index.ts"]
+    }
+  }
+}
