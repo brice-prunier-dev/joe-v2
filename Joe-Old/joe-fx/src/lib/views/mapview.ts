@@ -33,7 +33,7 @@ const mapfreezedSym = Symbol('__freezed__');
 
 export class Mapview<T extends Scalar | IViewElement>
     implements Iterable<T>, IViewElement, IMapElementOf<T>, StringMap<T> {
-    [key: string]: T | any;
+    [property: string]: T | any;
     private _keys: string[];
     private _parent_: IViewElement | undefined;
     private _ver_ = 1;

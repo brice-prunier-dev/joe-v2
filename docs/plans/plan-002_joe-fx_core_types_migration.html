@@ -258,7 +258,7 @@
 </tr>
 <tr>
 <td>D14</td>
-<td>Rename runtime types: <code>AType</code> → <code>IArrayType</code>, <code>OType</code> → <code>IObjectType</code>, <code>MType</code> → <code>IMapType</code>, <code>XType</code> → <code>IXObjectType</code>. Add <code>IStringType</code>, <code>INumberType</code>, <code>IBooleanType</code>, and the unions <code>ScalarType</code>, <code>ElementType</code> and <code>AnyType</code></td>
+<td>Rename runtime types: <code>AType</code> → <code>IArrayType</code>, <code>OType</code> → <code>IObjectType</code>, <code>MType</code> → <code>IMapType</code>, <code>XType</code> → <code>IUnionObjectType</code>. Add <code>IStringType</code>, <code>INumberType</code>, <code>IBooleanType</code>, and the unions <code>ScalarType</code>, <code>ElementType</code> and <code>AnyType</code></td>
 <td>Readable names. Scalar runtime types were missing, so code used <code>AnyDef &amp; BaseType</code>.</td>
 </tr>
 <tr>
@@ -273,12 +273,12 @@
 </tr>
 <tr>
 <td>D17</td>
-<td>Merge the five constructor aliases (<code>ArrayTypeConstructor</code> … <code>XObjectTypeConstructor</code>, <code>Objview/Setview/MapviewConstructor</code>) into <code>TypeConstructor&lt;D, T&gt;</code> and <code>ViewConstructor&lt;V, D&gt;</code></td>
+<td>Merge the five constructor aliases (<code>ArrayTypeConstructor</code> … <code>UnionObjectTypeConstructor</code>, <code>Objview/Setview/MapviewConstructor</code>) into <code>TypeConstructor&lt;D, T&gt;</code> and <code>ViewConstructor&lt;V, D&gt;</code></td>
 <td>They had identical shapes.</td>
 </tr>
 <tr>
 <td>D18</td>
-<td>Move <code>getIndexObjFromValue</code> and <code>getType</code> out of <code>XObjectDef</code>. Definitions keep only data plus a <code>resolve(obj)</code> discriminator function</td>
+<td>Move <code>getIndexObjFromValue</code> and <code>getType</code> out of <code>UnionObjectDef</code>. Definitions keep only data plus a <code>resolve(obj)</code> discriminator function</td>
 <td>Moves behaviour out of the definition. <code>resolve</code> is the only function that has to stay.</td>
 </tr>
 <tr>
@@ -473,8 +473,8 @@
 <td>D11, D12, D13</td>
 </tr>
 <tr>
-<td><code>XObjectDef&lt;T&gt;</code> (5)</td>
-<td><code>XObjectDef&lt;T&gt;</code></td>
+<td><code>UnionObjectDef&lt;T&gt;</code> (5)</td>
+<td><code>UnionObjectDef&lt;T&gt;</code></td>
 <td>D18</td>
 </tr>
 <tr>
@@ -504,7 +504,7 @@
 </tr>
 <tr>
 <td><code>AType</code>, <code>OType</code>, <code>MType</code>, <code>XType</code></td>
-<td><code>IArrayType</code>, <code>IObjectType&lt;T&gt;</code>, <code>IMapType</code>, <code>IXObjectType&lt;T&gt;</code>, plus the unions <code>ElementType</code> and <code>AnyType</code></td>
+<td><code>IArrayType</code>, <code>IObjectType&lt;T&gt;</code>, <code>IMapType</code>, <code>IUnionObjectType&lt;T&gt;</code>, plus the unions <code>ElementType</code> and <code>AnyType</code></td>
 <td>D14</td>
 </tr>
 <tr>
@@ -523,7 +523,7 @@
 <td>D19</td>
 </tr>
 <tr>
-<td><code>Array/Map/Object/XObjectTypeConstructor</code></td>
+<td><code>Array/Map/Object/UnionObjectTypeConstructor</code></td>
 <td><code>TypeConstructor&lt;D, T&gt;</code></td>
 <td>D17</td>
 </tr>

@@ -1,11 +1,12 @@
+import { expect, test } from '@playwright/test';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Viewmodels } from '../src/lib/viewmodels/viewmodels';
 
-describe('Viewmodels', () => {
+test.describe('Viewmodels', () => {
   let component: Viewmodels;
   let fixture: ComponentFixture<Viewmodels>;
 
-  beforeEach(async () => {
+  test.beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Viewmodels],
     }).compileComponents();
@@ -15,7 +16,7 @@ describe('Viewmodels', () => {
     await fixture.whenStable();
   });
 
-  it('should create', () => {
+  test('should create', () => {
     expect(component).toBeTruthy();
   });
 });

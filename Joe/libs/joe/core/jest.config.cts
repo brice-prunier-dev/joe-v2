@@ -17,7 +17,6 @@ module.exports = {
     '^.+\\.[tj]s$': ['@swc/jest', swcJestConfig],
     '^.+\\.mjs$': ['@swc/jest', swcJestConfig],
   },
-  transformIgnorePatterns: ['node_modules/(?!(@angular|rxjs)/)'],
   moduleFileExtensions: ['ts', 'js', 'html'],
   coverageDirectory: 'test-output/jest/coverage',
 };

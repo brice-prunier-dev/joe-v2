@@ -1,7 +1,8 @@
+import { expect, test } from '@playwright/test';
 import { sharedModels } from '../src/lib/shared-models.js';
 
-describe('sharedModels', () => {
-  it('should work', () => {
+test.describe('sharedModels', () => {
+  test('should work', () => {
     expect(sharedModels()).toEqual('core-library-shared-models');
   });
 });

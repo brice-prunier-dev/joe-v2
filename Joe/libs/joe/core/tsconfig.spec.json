@@ -10,6 +10,7 @@
     "jest.config.cts",
     "tests/**/*.test.ts",
     "tests/**/*.spec.ts",
+    "tests/**/*.ts",
     "src/**/*.d.ts"
   ],
   "references": [

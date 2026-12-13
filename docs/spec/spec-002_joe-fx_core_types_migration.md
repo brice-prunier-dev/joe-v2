@@ -28,6 +28,8 @@ Some types can be supress if a smartter substitute is proposed.
 - All interfaces start with `I` (example: `IElement`), even when declared with `type`.
   An interface is an object contract: it declares methods or is implemented by a class. Plain data shapes, unions, function types and utility types are not prefixed.
 - A property typed as a signal (or its Joe substitutes `ReadableValue` / `WritableValue`) ends with `S` (example: `modelS`).
+- In `view.types.ts`, every getter, setter and method of a type related to a ViewElement (`IViewElement`, `IObjectViewOps`, `IListViewOps`, `IMapViewOps`) starts with `$` (example: `$validate`, `$add`, `$get`, `$length`), to easily identify Joe behaviours and avoid collisions with data properties.
+  This rule does not apply to `IViewEditor`, which is an aggregation of a ViewElement (nor to the other aggregated contracts `IElementInfo` and `IElementContext`).
 - `Mutable<T>` is renamed `Ref<T>`: a new `Ref` instance on each update makes a `Signal<Ref<T>>` recompute even when the wrapped object was mutated in place.
 
 

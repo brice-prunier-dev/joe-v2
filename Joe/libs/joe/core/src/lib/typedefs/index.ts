@@ -1,0 +1,12 @@
+export * from './array.type.js';
+export * from './index-def.js';
+export * from './map.type.js';
+export * from './object.type.js';
+export * from './property-handler.js';
+export * from './scalar/boolean.type.js';
+export * from './scalar/number.type.js';
+export * from './scalar/string.type.js';
+export * from './tuple.type.js';
+export * from './type-of.js';
+export * from './union-object.type.js';
+export { childScope, propagateToParents } from './validation-tree.js';

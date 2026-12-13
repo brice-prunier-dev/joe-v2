@@ -26,7 +26,8 @@ Aliases are defined in `Joe/tsconfig.base.json` and resolve to `src/index.ts` vi
 
 ## Architecture constraints
 
-- `@joe/core` and `@joe/types-library` must stay usable from both Angular and Next.js: they may use Angular **signals** (`@angular/core` signal/computed/effect primitives) but must not depend on Angular components, DI, HTTP, or the renderer.
+- `@joe/core` has **no dependency on Angular** (nor RxJS), in its sources or its tests. Reactive values are created through its injected signal factory (`configureReactivity`); `@joe/viewmodels` plugs in Angular's `signal` at bootstrap.
+- `@joe/types-library` must stay usable from both Angular and Next.js: it may use Angular **signals** (`@angular/core` signal/computed/effect primitives) but must not depend on Angular components, DI, HTTP, or the renderer.
 - `@joe/viewmodels` may use full Angular.
 - Each library exposes its public API only through `src/index.ts`.
 

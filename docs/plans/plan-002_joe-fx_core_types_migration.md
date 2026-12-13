@@ -1,6 +1,6 @@
 # Plan 002 - joe-fx core types migration
 
-Status: Accepted
+Status: Implemented (follow-ups pending in later plans)
 
 Spec: [spec-002_joe-fx_core_types_migration.md](../spec/spec-002_joe-fx_core_types_migration.md)
 
@@ -46,6 +46,7 @@ flowchart LR
    - **Interfaces start with `I`**, even when declared with `type`. An interface is an object contract: it declares methods or is implemented by a class (`IViewElement`, `IObjectType<T>`, and `IElementMessage`, which `RuntimeMessage` implements). The following are not prefixed: plain data shapes (`StringDef`, `ObjectDef<T>`, `ChangeOperation`, `EditCache<T>`, `ElementEvent`, `Ref<T>`), unions and aliases (`Json`, `AnyDef`, `ChangeOp`, `AnyType`), function types (`ReadableValue<T>`, `Accessor<T>`, `Comparer<T>`) and utility types (`DeepPartial<T>`).
    - **Signal-typed properties end with `S`**. This applies to properties typed as `Signal`, `ReadableValue` or `WritableValue` (`modelS`, `errorsS`).
    - **`Ref<T>`** replaces `Mutable<T>` (D2).
+   - **View element members start with `$`** (D28). Every getter, setter and method of `IViewElement`, `IObjectViewOps`, `IListViewOps` and `IMapViewOps` is `$`-prefixed. `IViewEditor` (an aggregation of a view element), `IElementInfo` and `IElementContext` keep plain member names.
 
 ## Proposed changes (design decisions)
 
@@ -66,11 +67,11 @@ Each decision can be reviewed separately. Items marked ⚠ change behaviour or s
 | D11 | Type `ObjectDef<T>.properties` as `{ [K in keyof T]?: DefOf<T[K]> }`, where `DefOf<V>` maps `string` to a string def, `number` to a number def, arrays to array defs, and so on | Compile-time check that the definition matches the data interface. Replaces `PartialPropertiesDef` and `PropertiesDef`. |
 | D12 | Type `ObjectDef<T>.required` as `readonly RequiredKeys<T>[]` | Only keys that are non-optional in `T` can be listed. The docs example `required: ['lastName','lastName']` hints at the class of error this prevents. |
 | D13 | Type `IndexDef<T>.id/sort/rev` as `IndexKey<T> = (keyof T & string) \| \`${string}>${string}\`` | Top-level keys are checked. Nested Joe paths (`name>lastName`) stay allowed. |
-| D14 | Rename runtime types: `AType` → `IArrayType`, `OType` → `IObjectType`, `MType` → `IMapType`, `XType` → `IXObjectType`. Add `IStringType`, `INumberType`, `IBooleanType`, and the unions `ScalarType`, `ElementType` and `AnyType` | Readable names. Scalar runtime types were missing, so code used `AnyDef & BaseType`. |
+| D14 | Rename runtime types: `AType` → `IArrayType`, `OType` → `IObjectType`, `MType` → `IMapType`, `XType` → `IUnionObjectType`. Add `IStringType`, `INumberType`, `IBooleanType`, and the unions `ScalarType`, `ElementType` and `AnyType` | Readable names. Scalar runtime types were missing, so code used `AnyDef & BaseType`. |
 | D15 | Collapse `BaseType`, `BaseTypeBehaviour`, `BaseElementType`, `ElementTypeBehaviour` and `IndexableType` into `ITypeBehaviour`, `IElementTypeBehaviour` (which now includes `fillValidationSummary`, previously repeated three times) and `IIndexable` | Five base contracts become three, without duplicated members. |
 | D16 | Merge `Property`, `ArrayItemProperty` and `MapProperty` into `IPropertyHandler<S>`, where `S` is the selector (`void` for an object property, `number` for an array item, `string` for a map entry). Drop `ScalarProperty` and `BaseProperty` (no consumer) | The three types differed only in the type of the selector argument. |
-| D17 | Merge the five constructor aliases (`ArrayTypeConstructor` … `XObjectTypeConstructor`, `Objview/Setview/MapviewConstructor`) into `TypeConstructor<D, T>` and `ViewConstructor<V, D>` | They had identical shapes. |
-| D18 | Move `getIndexObjFromValue` and `getType` out of `XObjectDef`. Definitions keep only data plus a `resolve(obj)` discriminator function | Moves behaviour out of the definition. `resolve` is the only function that has to stay. |
+| D17 | Merge the five constructor aliases (`ArrayTypeConstructor` … `UnionObjectTypeConstructor`, `Objview/Setview/MapviewConstructor`) into `TypeConstructor<D, T>` and `ViewConstructor<V, D>` | They had identical shapes. |
+| D18 | Move `getIndexObjFromValue` and `getType` out of `UnionObjectDef`. Definitions keep only data plus a `resolve(obj)` discriminator function | Moves behaviour out of the definition. `resolve` is the only function that has to stay. |
 | D19 | Turn the enums used in contracts into unions: `PropertyKind` (`'scalar'\|'object'\|'list'\|'tuple'\|'map'`), `ValidationScope`, `MessageSeverity`, `ChangeOp` (`'new'\|'del'\|'upd'`), `ElementNotification` and `ModelNotification` | See principle 4. The `none` member of `EStateChanges` is removed from `ChangeOp`, because a change entry is never `none`. |
 | D20 ⚠ | Make `ChangeItem` the discriminated union `ChangeOperation` on `op`. Merge `type` and `$type` into `typeName` | `$type` and `type` are always given the same value in the editors (`objview-editor.ts:207-291`). |
 | D21 | Make `IElementMessage` (getters only) a readonly data contract with plain fields, and fix the `qualier` typo (`qualifier`). Rename `IRuntimeSummary` to `IValidationSummary` | Plain data that is easy to serialise and compare in tests. Keeps the `I` prefix because `RuntimeMessage` implements it. |
@@ -80,6 +81,7 @@ Each decision can be reviewed separately. Items marked ⚠ change behaviour or s
 | D25 | In `IElementInfo`, replace `isArray`, `isMap` and `isObject` with `kind: 'object' \| 'array' \| 'map'` | One discriminant instead of three exclusive booleans. |
 | D26 | Make `ElementEvent` a discriminated union, and drop the `EVENT_*` factories (4 of 5 have no consumer) | An object literal `{ type: 'dataChanged', source }` type-checks as well as the factories did. |
 | D27 | Drop `NotificationPayload`, `ElementDef`, `ReferenceTypeKey`, `ScalarTypeKey`, `PropertyDef` and `PropertiesInfo` as separate aliases. Each is unused or replaced by `AnyDef` / `TypeKey` / `Record<string, IPropertyHandler>` | No consumers. |
+| D28 ⚠ | Prefix every remaining member of the view element contracts with `$`: `validate` → `$validate` (`IViewElement`), `length`/`add`/`remove`/`removeAt` → `$length`/`$add`/`$remove`/`$removeAt` (`IListViewOps`), `get`/`set` → `$get`/`$set` (`IMapViewOps`). Not applied to `IViewEditor`, which is an aggregation of a view element. The `Symbol.iterator` protocol of list views is unchanged | Joe behaviours are identified at a glance and never collide with data properties (the old `validate` exception is removed). |
 
 ## Mapping: old → new
 
@@ -118,24 +120,24 @@ Each decision can be reviewed separately. Items marked ⚠ change behaviour or s
 | `ArrayDef` (6), `TupleDef` (1) | `ArrayDef<I>`, `TupleDef<I>` | D9, D10 |
 | `MapDef` (4) | `MapDef<I>` | D9 |
 | `ObjectDef<T>` (20) | `ObjectDef<T>` | D11, D12, D13 |
-| `XObjectDef<T>` (5) | `XObjectDef<T>` | D18 |
+| `UnionObjectDef<T>` (5) | `UnionObjectDef<T>` | D18 |
 | `IndexDef` (2) | `IndexDef<T>` | D13 |
 | `AnyDef` (21), `ScalarDef`, `ElementDef`, `PropertyDef` | `AnyDef`, `ScalarDef`, `ElementDef` (`PropertyDef` dropped) | D27 |
 | `PropertiesDef`, `PartialPropertiesDef` (0-1) | `DefOf<V>`, `PropertyDefs<T>` | D11 |
 | `BaseType`, `BaseTypeBehaviour`, `BaseElementType`, `ElementTypeBehaviour`, `IndexableType` | `ITypeBehaviour`, `IElementTypeBehaviour`, `IIndexable` | D15 |
 | — | `IStringType`, `INumberType`, `IBooleanType`, `ScalarType` (union) | D14 |
-| `AType`, `OType`, `MType`, `XType` | `IArrayType`, `IObjectType<T>`, `IMapType`, `IXObjectType<T>`, plus the unions `ElementType` and `AnyType` | D14 |
+| `AType`, `OType`, `MType`, `XType` | `IArrayType`, `IObjectType<T>`, `IMapType`, `IUnionObjectType<T>`, plus the unions `ElementType` and `AnyType` | D14 |
 | `BaseProperty`, `Property`, `ScalarProperty`, `ArrayItemProperty`, `MapProperty` | `IPropertyHandler<S>` | D16 |
 | `Properties<T>`, `PropertiesInfo` | `PropertyHandlers<T>` (map of `IPropertyHandler`) | D16, D27 |
 | `PropertyTypology` enum (in signatures) | `PropertyKind` union | D19 |
-| `Array/Map/Object/XObjectTypeConstructor` | `TypeConstructor<D, T>` | D17 |
+| `Array/Map/Object/UnionObjectTypeConstructor` | `TypeConstructor<D, T>` | D17 |
 
 ### view.types.ts
 
 | Old | New | Note |
 |---|---|---|
-| `IViewElement` (33) | `IViewElement<T = unknown>` | D23, D24 |
-| `IObjElementOf<T>`, `ISetElementOf<T>`, `IMapElementOf<T>` | `IObjectViewOps<T>`, `IListViewOps<T>`, `IMapViewOps<T>` | D24 |
+| `IViewElement` (33) | `IViewElement<T = unknown>` (`validate` → `$validate`) | D23, D24, D28 |
+| `IObjElementOf<T>`, `ISetElementOf<T>`, `IMapElementOf<T>` | `IObjectViewOps<T>`, `IListViewOps<T>`, `IMapViewOps<T>` (all members `$`-prefixed) | D24, D28 |
 | `IEditor` (4) | `IViewEditor` | D24 |
 | `IDataInfo<T>` (7) | `IElementInfo<T>` | D24, D25 |
 | `IElementContext<V>` (3), member `modelS: Signal<Mutable<V>>` | `IElementContext<V>`, member `modelS: ReadableValue<Ref<V>>` | D1, D2 |
@@ -236,15 +238,26 @@ No new dependency is needed. `@angular/core` is used only in tests, to check tha
 ## Implementation checklist
 
 1. [x] Review and accept decisions D1-D27 (D2 revised to `Ref<T>`; naming conventions added in principle 9).
-2. [ ] Create the `common/types/` directory and `index.ts` barrel. Wire it into `src/index.ts`.
-3. [ ] Write `core.types.ts`: values and `Ref<T>` (D1, D2), JSON and scalars (D6, D7), utility types (D3-D5, `Comparer`, `Ctor`, key helpers), and validation contracts (D19, D21, D22).
-4. [ ] Write `typedef.types.ts`: type keys, definitions (D8-D13, D18), runtime types (D14, D15), property handlers (D16) and constructors (D17).
-5. [ ] Write `view.types.ts`: `IViewElement` and its operation types (D23, D24), `IViewEditor`, `IElementInfo` (D25), `IElementContext`, events (D26), change sets (D20), `EditCache` and `ViewConstructor`.
-6. [ ] Make every cross-file import `import type`, and check that the build output for `common/types/*.js` is empty of runtime code.
-7. [ ] Check the naming conventions (principle 9): `I` prefix on interfaces, `S` suffix on signal-typed properties.
-8. [ ] Add type-level tests (see Test plan).
-9. [ ] Run `npx nx run-many -t build typecheck test -p @joe/core` and fix any failures.
-10. [ ] Record the follow-ups below in the plans that own them (enums, validations, views, type helpers).
+2. [x] Create the `common/types/` directory and `index.ts` barrel (`export type *`). Wire it into `src/index.ts`.
+3. [x] Write `core.types.ts`: values and `Ref<T>` (D1, D2), JSON and scalars (D6, D7), utility types (D3-D5, `Comparer`, `Ctor`, key helpers), and validation contracts (D19, D21, D22).
+4. [x] Write `typedef.types.ts`: type keys, definitions (D8-D13, D18), runtime types (D14, D15), property handlers (D16) and constructors (D17).
+5. [x] Write `view.types.ts`: `IViewElement` and its operation types (D23, D24), `IViewEditor`, `IElementInfo` (D25), `IElementContext`, events (D26), change sets (D20), `EditCache` and `ViewConstructor`.
+6. [x] Make every cross-file import `import type`, and check that the build output for `common/types/*.js` is empty of runtime code (each file compiles to `export {}`).
+7. [x] Check the naming conventions (principle 9): `I` prefix on interfaces, `S` suffix on signal-typed properties.
+8. [x] Add type-level tests (see Test plan): `Joe/libs/joe/core/tests/types/`.
+9. [x] Run `npx nx run-many -t build typecheck test -p @joe/core` and fix any failures (also green for the whole workspace).
+10. [x] Apply D28: `$` prefix on every member of the view element contracts (not `IViewEditor`), with a type test enforcing it.
+11. [x] Record the follow-ups below in the plans that own them (enums, validations, views, type helpers). Enums, validations and type helpers are done in plan-003; the views/types follow-up stays listed here until spec-004/005 have plans.
+
+## Implementation notes (deviations from the sketches)
+
+- **Recursive definitions.** `ArrayDef<I>`, `TupleDef<I>` and `MapDef<I>` default `I` to `never` with no constraint, and resolve the real default (`AnyDef`) inside `items` (`ItemsOr<I, AnyDef>`). A type alias resolves its type arguments eagerly, so `I = AnyDef` or `I extends AnyDef` made the `AnyDef` union circular (`type` cannot use the lazy resolution of `interface`).
+- **`AnyDef` accepts any typed object definition.** `ElementDef` contains `ObjectDef<any>` and `UnionObjectDef<any>`: the variance of `T` cannot be measured through the conditional types it feeds (`IndexKey<T>`, `PropertyDefs<T>`), so `ObjectDef<PersonData>` was not assignable to `ObjectDef<unknown>`.
+- **Additions:** `KeyOf<T>` (string keys, or `string` when `T` is unknown), `ValidationClearScope`, `IndexKey<T>`, `IndexValue`, `IPreparable` (`prepare`/`unprepare`, shared by element types and property handlers), `DefaultValueOptions`.
+- **`IPropertyHandler.defaultValue(options?)`** takes `{ asEntity?, variant? }`: the old signatures conflicted (`defaultValue(asEntity?)` vs `defaultValue(typename?, asEntity?)`).
+- **Union values:** `ValidationScope` = `'state' | 'enforceState' | 'property' | 'removeChild' | 'rule'`; `ElementNotification` renames `'silence-editing'` to `'silentEditing'`; `MessageSeverity` uses lower-case names of the old numeric enum.
+- **`IElementMessage`** keeps `msg` and `type` (only the `qualier` typo is fixed).
+- **Test config:** `tsconfig.spec.json` includes `tests/**/*.ts` so that the `type-assert.ts` helper is part of the typecheck program.
 
 ## Test plan
 
@@ -254,6 +267,7 @@ Type contracts are verified at compile time inside Jest specs, using `expectType
 |---|---|
 | Angular signals satisfy the value contracts | `const r: ReadableValue<number> = signal(1)`, and the same for `WritableValue` |
 | `Ref<T>` makes the signal fire on in-place mutation | `computed(() => s().value.x)` recomputes after `s.set({ value: sameObj })` (`asRef()` once it exists) |
+| View element members start with `$` (D28) | `Exclude<keyof IViewElement & string, \`$${string}\`>` is `never` (same for the three `*ViewOps`); `IViewEditor` keeps `endEdit` |
 | Signal-typed members end in `S` | `IElementContext.modelS` and `IValidationState.errorsS` are assignable from Angular signals |
 | Definitions are checked against `T` | `ObjectDef<{ name: string }>` accepts a string def and rejects (`@ts-expect-error`) a number def or an unknown key |
 | `required` only accepts required keys | `@ts-expect-error` on an optional key |
@@ -267,7 +281,11 @@ There are no `Joe-Old` tests to port for `types.ts`: it was type-only apart from
 
 ## Follow-ups (outside this plan)
 
-- **Enums plan:** provide `as const` objects (`ValidationScope`, `ChangeOp`, …) typed against the unions defined here. Decide what happens to `DataAction` and `SelectorTypes`.
-- **Validations plan:** `nullValidationState()`, and implement the typed `ValidationErrors<T>` with `errorsS`.
-- **Type-helpers plan:** `asRef()` replaces `asMutable()` from `types-helper.ts`.
+- **Amended by [plan-005](plan-005_joe-fx_views_migration.md) (W1-W6):** `IViewElement` gains `$versionS`, `$clone`, `$validateAsync` and defaults to `IViewElement<any>`; list views gain `$items`, `$at`, `$replace`, `$getByIndex`; map views are iterable and gain `$has`, `$keys`, `$delete`; `$assign` takes `AssignOptions`; object `$newChild` takes a property; `IViewEditor` gains `changeState`.
+
+- **Amended by [plan-004](plan-004_joe-fx_typedef_migration.md) (A1-A12):** `IPropertyHandler` loses `readAsView`/`assignNewViews` (views build views), `DefaultValueOptions.asEntity` is gone, definitions carry `rules`/`asyncRules`, property definitions may be lazy (`DefOrThunk`), scalar types gain `check`, `NumberDef.pattern` is a `NumberPattern` union, `IElementInfo` gains `retype`, and `ElementType` uses `IObjectType<any>`.
+
+- ~~**Enums plan:**~~ Done in [plan-003](plan-003_joe-fx_core_migration.md) C22: no `as const` companions, `DataAction` dropped, `SelectorTypes` → `Selector['kind']`.
+- ~~**Validations plan:**~~ Done in [plan-003](plan-003_joe-fx_core_migration.md) C18-C21 (`ValidationState`, `ListValidationState`, `nullValidationState()`).
+- ~~**Type-helpers plan:**~~ Done in [plan-003](plan-003_joe-fx_core_migration.md) C3 (`asRef()`).
 - **Views/types plans:** adopt `IPropertyHandler<S>`, `ViewConstructor` and `ChangeOperation.typeName`.
