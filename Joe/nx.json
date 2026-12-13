@@ -4,11 +4,11 @@
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "production": [
       "default",
-      "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
+      "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)",
+      "!{projectRoot}/tests/**/*",
+      "!{projectRoot}/e2e/**/*",
       "!{projectRoot}/tsconfig.spec.json",
-      "!{projectRoot}/jest.config.[jt]s",
-      "!{projectRoot}/src/test-setup.[jt]s",
-      "!{projectRoot}/test-setup.[jt]s"
+      "!{projectRoot}/playwright.config.ts"
     ],
     "sharedGlobals": []
   },
@@ -37,12 +37,6 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
-    },
-    {
-      "plugin": "@nx/jest/plugin",
-      "options": {
-        "targetName": "test"
-      }
     }
   ],
   "analytics": false,
@@ -53,14 +47,15 @@
       "inputs": ["production", "^production"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "parallelism": true
     }
   },
   "generators": {
     "@nx/angular:application": {
-      "e2eTestRunner": "none",
+      "e2eTestRunner": "playwright",
       "style": "css",
-      "unitTestRunner": "jest"
+      "unitTestRunner": "none"
     },
     "@nx/next": {
       "application": {
@@ -69,7 +64,7 @@
       }
     },
     "@nx/angular:library": {
-      "unitTestRunner": "jest"
+      "unitTestRunner": "none"
     },
     "@nx/angular:component": {
       "style": "css"

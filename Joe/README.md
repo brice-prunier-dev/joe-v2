@@ -30,6 +30,15 @@ npx nx run <project-name>:<target>
 
 These targets are either [inferred automatically](https://nx.dev/docs/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
 
+## Playwright tests
+
+Tests are centralized under `tests/apps/` and `tests/libs/`. Each app and library keeps a `playwright.config.ts`, which the Playwright VS Code extension discovers from the workspace.
+
+```sh
+npx nx run-many -t test
+npx nx run-many -t e2e
+```
+
 [More about running tasks in the docs &raquo;](https://nx.dev/docs/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
 ## Versioning and releasing

@@ -70,8 +70,25 @@
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "angular:build",
-        "staticFilePath": "dist/apps/angular/browser",
+        "staticFilePath": "../../dist/apps/angular/browser",
         "spa": true
+      }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/tests/apps/angular/**/*",
+        "{workspaceRoot}/package-lock.json",
+        { "externalDependencies": ["@playwright/test"] },
+        { "env": "CI" }
+      ],
+      "outputs": ["{projectRoot}/test-output/playwright"],
+      "options": {
+        "cwd": "apps/angular",
+        "command": "playwright test --config=playwright.config.ts"
       }
     }
   }

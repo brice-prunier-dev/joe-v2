@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Viewmodels } from '../src/lib/viewmodels/viewmodels';
+import { setupTestBed } from './testbed';
+import { Viewmodels } from '../../../libs/joe/viewmodels/src/lib/viewmodels/viewmodels';
+
+setupTestBed();
 
 test.describe('Viewmodels', () => {
   let component: Viewmodels;
@@ -18,5 +21,6 @@ test.describe('Viewmodels', () => {
 
   test('should create', () => {
     expect(component).toBeTruthy();
+    expect(fixture.nativeElement.textContent).toContain('Viewmodels works!');
   });
 });

@@ -6,5 +6,23 @@
   "tags": [],
   "projectType": "library",
   "// targets": "to see all targets run: nx show project viewmodels --web",
-  "targets": {}
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/tests/libs/joe_viewmodels/**/*",
+        "{workspaceRoot}/package-lock.json",
+        { "externalDependencies": ["@playwright/test"] },
+        { "env": "CI" }
+      ],
+      "outputs": ["{projectRoot}/test-output/playwright"],
+      "options": {
+        "cwd": "libs/joe/viewmodels",
+        "command": "playwright test --config=playwright.config.ts"
+      }
+    }
+  }
 }

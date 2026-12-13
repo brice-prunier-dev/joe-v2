@@ -2,7 +2,19 @@ import { expect, test } from '@playwright/test';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const typedefs = join(import.meta.dirname, '..', '..', 'src', 'lib', 'typedefs');
+const typedefs = join(
+  import.meta.dirname,
+  '..',
+  '..',
+  '..',
+  '..',
+  'libs',
+  'joe',
+  'core',
+  'src',
+  'lib',
+  'typedefs',
+);
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -15,7 +27,9 @@ test.describe('typedefs have no import side effect (plan-004 principle 5)', () =
   for (const file of sourceFiles(typedefs)) {
     test(`${file.substring(typedefs.length + 1)} registers nothing at module level`, () => {
       const code = readFileSync(file, 'utf-8');
-      expect(code).not.toMatch(/^\s*(registerErrorText|registerElementInfoFactory|configureReactivity)\(/m);
+      expect(code).not.toMatch(
+        /^\s*(registerErrorText|registerElementInfoFactory|configureReactivity)\(/m,
+      );
       expect(code).not.toMatch(/InitializeConstructor/);
     });
   }

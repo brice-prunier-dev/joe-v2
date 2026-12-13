@@ -4,7 +4,7 @@ Rewrite of the original Joe framework. No backward compatibility is expected: th
 
 ## Repository layout
 
-- `Joe/` — the new framework: an npm-based Nx workspace (Angular 22, Next.js 16, Jest 30, TypeScript 6). See [Joe/CLAUDE.md](Joe/CLAUDE.md) for Nx usage rules.
+- `Joe/` — the new framework: an npm-based Nx workspace (Angular 22, Next.js 16, Playwright 1.66, TypeScript 6). See [Joe/CLAUDE.md](Joe/CLAUDE.md) for Nx usage rules.
 - `Joe-Old/` — the original framework, **read-only reference**. Never modify it.
   - Libraries: `joe-fx`, `joe-types`, `joe-models`, `joe-viewmodels`, `joe-store-api`.
   - Extra purpose documentation: `Joe-Old/joe-fx/documentation` and `Joe-Old/joe-viewmodels/documentation`.
@@ -33,8 +33,11 @@ Aliases are defined in `Joe/tsconfig.base.json` and resolve to `src/index.ts` vi
 
 ## Testing
 
-- Jest is the test framework. Unit tests live in a sibling `tests/` directory of each library (not next to the sources).
-- core/library/shared-models: Node Jest with SWC. viewmodels: `jest-preset-angular` + Angular TestBed.
+- Playwright is the only test framework, for unit tests and end-to-end tests: `import { expect, test } from '@playwright/test'` (no globals, no `jest.fn`).
+- Unit tests (`test` target) run in Node, without a browser. They live in a sibling `tests/` directory of each library (not next to the sources).
+- End-to-end tests (`e2e` target) live in `Joe/apps/<app>/e2e` and run in Chromium against the production build.
+- Spec files are not isolated: those run by the same worker share the modules. A test that changes a global (`configureReactivity`, `registerElementInfoFactory`, ...) must restore it in `afterEach`/`afterAll`.
+- viewmodels: call `setupTestBed()` (`tests/testbed.ts`) to use Angular's TestBed on jsdom. Limitation: Playwright does not run the Angular compiler, so components declaring inputs/outputs/queries (`input()`, `@Input()`, ...) cannot be tested this way; cover them with an e2e test.
 - Migrated behavior must be validated by unit tests; port relevant tests from `Joe-Old/*/test` when migrating.
 
 ## Commands
@@ -42,8 +45,10 @@ Aliases are defined in `Joe/tsconfig.base.json` and resolve to `src/index.ts` vi
 Run from `Joe/`, always through Nx with the local npm binary:
 
 ```sh
-npx nx test @joe/core      # one project (names: @joe/core, @joe/types-library, @joe/viewmodels, @joe/shared-models, angular, nextjs)
+npx nx test @joe/core      # one library (names: @joe/core, @joe/types-library, @joe/viewmodels, @joe/shared-models)
 npx nx run-many -t test     # all projects
+npx playwright install chromium   # once, before the first e2e run
+npx nx run-many -t e2e      # end-to-end tests of the apps
 npx nx run-many -t build typecheck
 npx nx graph                # dependency graph
 ```

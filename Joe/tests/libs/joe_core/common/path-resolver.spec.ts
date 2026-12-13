@@ -39,9 +39,10 @@ function prepare(sg: Society) {
   }
 }
 
-test.describe('readPath', () => {
-  test.afterEach(() => registerElementInfoFactory());
+// `society()` users register a fake factory: restore it, the spec files of a worker share the modules.
+test.afterEach(() => registerElementInfoFactory());
 
+test.describe('readPath', () => {
   test('reads properties and positions on plain JSON', () => {
     const sg = society();
     expect(readPath(sg, '$>name>legal')).toBe('SG');
@@ -102,8 +103,6 @@ test.describe('readPath', () => {
 });
 
 test.describe('writePath', () => {
-  test.afterEach(() => registerElementInfoFactory());
-
   test('writes a property, with its key (B9)', () => {
     const sg = society();
     expect(writePath(sg, '$>addresses>{kind: main}>city', 'Marseille')).toBe(true);

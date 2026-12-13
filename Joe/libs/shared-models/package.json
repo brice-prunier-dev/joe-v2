@@ -2,6 +2,35 @@
   "name": "@joe/shared-models",
   "version": "0.0.1",
   "private": true,
+  "nx": {
+    "targets": {
+      "test": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "inputs": [
+          "default",
+          "^production",
+          "{workspaceRoot}/tests/libs/shared_models/**/*",
+          "{workspaceRoot}/package-lock.json",
+          {
+            "externalDependencies": [
+              "@playwright/test"
+            ]
+          },
+          {
+            "env": "CI"
+          }
+        ],
+        "outputs": [
+          "{projectRoot}/test-output/playwright"
+        ],
+        "options": {
+          "cwd": "libs/shared-models",
+          "command": "playwright test --config=playwright.config.ts"
+        }
+      }
+    }
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

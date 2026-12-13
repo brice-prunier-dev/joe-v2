@@ -1,15 +1,14 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./out-tsc/jest",
-    "types": ["jest", "node"],
+    "outDir": "./out-tsc/playwright",
+    "rootDir": "../..",
+    "types": ["node"],
     "forceConsistentCasingInFileNames": true
   },
   "include": [
-    "jest.config.ts",
-    "jest.config.cts",
-    "tests/**/*.test.ts",
-    "tests/**/*.spec.ts",
+    "playwright.config.ts",
+    "../../tests/libs/shared_models/**/*.ts",
     "src/**/*.d.ts"
   ],
   "references": [

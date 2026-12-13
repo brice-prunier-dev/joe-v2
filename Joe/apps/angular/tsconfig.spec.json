@@ -1,13 +1,12 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./out-tsc/jest",
-    "module": "commonjs",
-    "target": "es2016",
+    "outDir": "./out-tsc/playwright",
+    "rootDir": "../..",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "lib": ["es2022", "dom", "dom.iterable"],
-    "types": ["jest", "node"],
-    "moduleResolution": "bundler"
+    "types": ["node"]
   },
-  "files": ["src/test-setup.ts"],
-  "include": ["jest.config.ts", "src/**/*.ts"]
+  "include": ["playwright.config.ts", "../../tests/apps/angular/**/*.ts"]
 }

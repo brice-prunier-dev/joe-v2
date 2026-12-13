@@ -3,7 +3,34 @@
   "version": "0.0.1",
   "private": true,
   "nx": {
-    "sourceRoot": "apps/nextjs/src"
+    "sourceRoot": "apps/nextjs/src",
+    "targets": {
+      "e2e": {
+        "executor": "nx:run-commands",
+        "cache": true,
+        "inputs": [
+          "default",
+          "^production",
+          "{workspaceRoot}/tests/apps/nextjs/**/*",
+          "{workspaceRoot}/package-lock.json",
+          {
+            "externalDependencies": [
+              "@playwright/test"
+            ]
+          },
+          {
+            "env": "CI"
+          }
+        ],
+        "outputs": [
+          "{projectRoot}/test-output/playwright"
+        ],
+        "options": {
+          "cwd": "apps/nextjs",
+          "command": "playwright test --config=playwright.config.ts"
+        }
+      }
+    }
   },
   "dependencies": {
     "next": "16.4.6",

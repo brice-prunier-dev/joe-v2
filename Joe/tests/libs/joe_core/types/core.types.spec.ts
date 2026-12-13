@@ -13,7 +13,7 @@ import type {
   ValidationErrors,
   WritableValue,
 } from '@joe/core';
-import * as typesModule from '../../src/lib/common/types/index.js';
+import * as typesModule from '../../../../libs/joe/core/src/lib/common/types/index.js';
 import { accepts, assertType, type Equals } from './type-assert.js';
 
 type Person = { name: string; nickname?: string; age: number };
@@ -89,15 +89,20 @@ test.describe('core.types', () => {
 
   test.describe('IValidationState', () => {
     test('is typed against the data type and exposes errorsS', () => {
-      const errors: ValidationErrors<Person> = { name: { _required: { required: true } } };
-      const errorsS = createSignal<Ref<ValidationErrors<Person>>>({ value: errors });
+      const errors: ValidationErrors<Person> = {
+        name: { _required: { required: true } },
+      };
+      const errorsS = createSignal<Ref<ValidationErrors<Person>>>({
+        value: errors,
+      });
       const state: IValidationState<Person> = {
         errors,
         errorsS,
         clear: () => undefined,
         isValid: (property) => (property ? !errors[property] : true),
         result: () => errors,
-        setItemErrors: (_target: string, _entries: ErrorEntries | undefined) => undefined,
+        setItemErrors: (_target: string, _entries: ErrorEntries | undefined) =>
+          undefined,
         unassigned: () => false,
         withError: () => true,
       };

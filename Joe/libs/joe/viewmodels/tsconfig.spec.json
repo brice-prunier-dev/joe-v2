@@ -1,29 +1,18 @@
 {
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "./out-tsc/jest",
+    "outDir": "./out-tsc/playwright",
+    "rootDir": "../../..",
     "module": "preserve",
     "target": "es2016",
-    "lib": [
-      "es2022",
-      "dom",
-      "dom.iterable"
-    ],
-    "types": [
-      "jest",
-      "node"
-    ],
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": ["node"],
     "moduleResolution": "bundler"
   },
-  "files": [
-    "src/test-setup.ts"
-  ],
   "include": [
-    "jest.config.ts",
-    "tests/**/*.test.ts",
-    "tests/**/*.spec.ts",
-    "src/**/*.ts",
-    "src/**/*.d.ts"
+    "playwright.config.ts",
+    "../../../tests/libs/joe_viewmodels/**/*.ts",
+    "src/**/*.ts"
   ],
   "references": [
     {

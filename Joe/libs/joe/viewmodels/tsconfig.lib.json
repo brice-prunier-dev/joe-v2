@@ -9,16 +9,6 @@
     "types": []
   },
   "include": ["src/**/*.ts"],
-  "exclude": [
-    "src/**/*.spec.ts",
-    "src/**/*.test.ts",
-    "jest.config.ts",
-    "jest.config.cts",
-    "src/test-setup.ts"
-  ],
-  "references": [
-    {
-      "path": "../core/tsconfig.lib.json"
-    }
-  ]
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"],
+  "references": []
 }
